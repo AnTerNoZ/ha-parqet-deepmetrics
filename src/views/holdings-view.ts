@@ -65,15 +65,15 @@ export class ParqetHoldingsView extends LitElement {
   render() {
     return html`
       ${this.config?.show_interval_selector !== false ? html`
-        <parqet-interval-selector
+        <parqet-deepmetrics-interval-selector
           .hass=${this.hass}
           .selected=${this.interval}
           @interval-change=${(e: CustomEvent) =>
             this.dispatchEvent(new CustomEvent('interval-change', { detail: e.detail, bubbles: true, composed: true }))}
-        ></parqet-interval-selector>
+        ></parqet-deepmetrics-interval-selector>
       ` : ''}
 
-      ${this.loading ? html`<parqet-loading-spinner .hass=${this.hass}></parqet-loading-spinner>` : ''}
+      ${this.loading ? html`<parqet-deepmetrics-loading-spinner .hass=${this.hass}></parqet-deepmetrics-loading-spinner>` : ''}
       ${this.error ? html`<div class="error" role="alert">${this.error}</div>` : ''}
       ${!this.loading && !this.error && !this.holdingsData.length ? html`<div class="empty">${t('holdings.none', this.hass)}</div>` : ''}
 
@@ -84,7 +84,7 @@ export class ParqetHoldingsView extends LitElement {
 
         return html`
       ${(this.config?.show_allocation_chart ?? this.config?.show_chart) !== false ? html`
-        <parqet-donut-chart
+        <parqet-deepmetrics-donut-chart
           .hass=${this.hass}
           .segments=${(() => {
             const top = sorted.slice(0, 20).map((h, i) => ({
@@ -102,7 +102,7 @@ export class ParqetHoldingsView extends LitElement {
             }
             return top;
           })()}
-        ></parqet-donut-chart>
+        ></parqet-deepmetrics-donut-chart>
       ` : ''}
 
       <div class="table-wrap">
@@ -183,4 +183,4 @@ export class ParqetHoldingsView extends LitElement {
   `, narrowTableStyles];
 }
 
-registerElement('parqet-holdings-view', ParqetHoldingsView);
+registerElement('parqet-deepmetrics-holdings-view', ParqetHoldingsView);

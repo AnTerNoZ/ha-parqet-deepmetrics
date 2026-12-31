@@ -9,7 +9,7 @@ export interface LanguageSource {
 
 const EN = {
   'card.description': 'Display your Parqet portfolio data — performance, holdings and activities.',
-  'snapshot.name': 'Parqet Daily Snapshot',
+  'snapshot.name': 'Parqet DeepMetrics Daily Snapshot',
   'snapshot.description': 'Per-holding daily P&L based on a custom snapshot time.',
   'views.performance': 'Performance',
   'views.holdings': 'Holdings',
@@ -113,7 +113,7 @@ export type TranslationKey = keyof typeof EN;
 
 const DE: Record<TranslationKey, string> = {
   'card.description': 'Zeigt deine Parqet-Portfoliodaten mit Wertentwicklung, Positionen und Aktivitäten.',
-  'snapshot.name': 'Parqet Tages-Snapshot',
+  'snapshot.name': 'Parqet DeepMetrics Tages-Snapshot',
   'snapshot.description': 'Täglicher Gewinn oder Verlust je Position auf Basis einer eigenen Snapshot-Zeit.',
   'views.performance': 'Wertentwicklung',
   'views.holdings': 'Positionen',

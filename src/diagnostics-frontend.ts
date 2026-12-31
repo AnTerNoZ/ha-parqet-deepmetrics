@@ -2,7 +2,7 @@
  * Frontend diagnostics for Parqet card loading.
  *
  * This module captures loading state so that "Configuration error" issues
- * can be diagnosed via `window.__parqetDiag` in the browser console.
+ * can be diagnosed via `window.__parqetDeepMetricsDiag` in the browser console.
  * Import this FIRST in the card entry point.
  */
 
@@ -39,7 +39,7 @@ try {
   diag.moduleContext = false;
 }
 
-(window as any).__parqetDiag = diag;
+(window as any).__parqetDeepMetricsDiag = diag;
 console.info('[parqet-card] Script executing', {
   loadedAt: diag.loadedAt,
   moduleContext: diag.moduleContext,

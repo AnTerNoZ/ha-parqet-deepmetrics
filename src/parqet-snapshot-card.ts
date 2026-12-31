@@ -12,9 +12,9 @@ import './components/loading-spinner';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const w = window as any;
 w['customCards'] = w['customCards'] || [];
-if (!w['customCards'].some((c: { type: string }) => c.type === 'parqet-snapshot-card')) {
+if (!w['customCards'].some((c: { type: string }) => c.type === 'parqet-deepmetrics-snapshot-card')) {
   w['customCards'].push({
-    type: 'parqet-snapshot-card',
+    type: 'parqet-deepmetrics-snapshot-card',
     name: t('snapshot.name'),
     description: t('snapshot.description'),
     preview: false,
@@ -62,7 +62,7 @@ interface SnapshotCardConfig {
 export class ParqetSnapshotCard extends LitElement {
   @property({ attribute: false }) hass!: Hass;
 
-  @state() private _config: SnapshotCardConfig = { type: 'custom:parqet-snapshot-card' };
+  @state() private _config: SnapshotCardConfig = { type: 'custom:parqet-deepmetrics-snapshot-card' };
   @state() _portfolio: DiscoveredPortfolio | null = null;
   @state() _data: SnapshotData | null = null;
   @state() _loading = false;
@@ -271,7 +271,7 @@ export class ParqetSnapshotCard extends LitElement {
         ${this._isAccountTotal ? html`<div class="info">${t('snapshot.pickPortfolio', this.hass)}</div>` : ''}
         ${this._notEnabled ? html`<div class="info">${t('snapshot.enable', this.hass)}</div>` : ''}
         ${this._notice && !this._loading && !this._error ? html`<div class="notice">${this._notice}</div>` : ''}
-        ${this._loading ? html`<parqet-loading-spinner .hass=${this.hass}></parqet-loading-spinner>` : ''}
+        ${this._loading ? html`<parqet-deepmetrics-loading-spinner .hass=${this.hass}></parqet-deepmetrics-loading-spinner>` : ''}
         ${this._error ? html`<div class="error" role="alert">${this._error}</div>` : ''}
 
         ${this._data && !this._loading && !this._error ? (() => {
@@ -502,10 +502,10 @@ export class ParqetSnapshotCard extends LitElement {
   `, narrowTableStyles];
 }
 
-registerElement('parqet-snapshot-card', ParqetSnapshotCard);
+registerElement('parqet-deepmetrics-snapshot-card', ParqetSnapshotCard);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-snapshot-card': ParqetSnapshotCard;
+    'parqet-deepmetrics-snapshot-card': ParqetSnapshotCard;
   }
 }

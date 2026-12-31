@@ -191,7 +191,7 @@ export class ParqetActivitiesView extends LitElement {
           </div>
         `}
 
-      ${this._loading ? html`<parqet-loading-spinner .hass=${this.hass}></parqet-loading-spinner>` : ''}
+      ${this._loading ? html`<parqet-deepmetrics-loading-spinner .hass=${this.hass}></parqet-deepmetrics-loading-spinner>` : ''}
 
       ${this._hasMore && !this._loading ? html`
         <button class="load-more" @click=${() => this._load(true)}>${translate('activities.loadMore', this.hass)}</button>
@@ -283,4 +283,4 @@ export class ParqetActivitiesView extends LitElement {
   `;
 }
 
-registerElement('parqet-activities-view', ParqetActivitiesView);
+registerElement('parqet-deepmetrics-activities-view', ParqetActivitiesView);

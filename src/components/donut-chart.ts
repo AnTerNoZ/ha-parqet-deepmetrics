@@ -145,10 +145,10 @@ export class ParqetDonutChart extends LitElement {
   `;
 }
 
-registerElement('parqet-donut-chart', ParqetDonutChart);
+registerElement('parqet-deepmetrics-donut-chart', ParqetDonutChart);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-donut-chart': ParqetDonutChart;
+    'parqet-deepmetrics-donut-chart': ParqetDonutChart;
   }
 }

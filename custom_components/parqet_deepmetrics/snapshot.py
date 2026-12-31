@@ -40,7 +40,7 @@ class SnapshotManager:
         self._minute = snapshot_minute
         self._weekdays_only = weekdays_only
         self._store = Store[dict[str, Any]](
-            hass, STORAGE_VERSION, f"parqet_snapshots_{portfolio_id}"
+            hass, STORAGE_VERSION, f"parqet_deepmetrics_snapshots_{portfolio_id}"
         )
         self._data: dict[str, Any] = {"snapshots": {}}
         self._unsub: CALLBACK_TYPE | None = None

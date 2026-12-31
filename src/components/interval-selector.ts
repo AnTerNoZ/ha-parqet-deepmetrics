@@ -74,10 +74,10 @@ export class ParqetIntervalSelector extends LitElement {
   `;
 }
 
-registerElement('parqet-interval-selector', ParqetIntervalSelector);
+registerElement('parqet-deepmetrics-interval-selector', ParqetIntervalSelector);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-interval-selector': ParqetIntervalSelector;
+    'parqet-deepmetrics-interval-selector': ParqetIntervalSelector;
   }
 }

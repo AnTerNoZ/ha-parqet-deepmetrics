@@ -369,7 +369,7 @@ export class ParqetDeepMetricsCard extends LitElement {
       || (portfolio.portfolioId === 'combined_accounts' && this._activeView === 'activities')
     ) {
       return html`
-        <parqet-performance-view
+        <parqet-deepmetrics-performance-view
           .hass=${this.hass}
           .portfolio=${portfolio}
           .config=${this._config}
@@ -379,12 +379,12 @@ export class ParqetDeepMetricsCard extends LitElement {
           .error=${this._dataError}
           .interval=${this._interval}
           @interval-change=${this._onIntervalChange}
-        ></parqet-performance-view>
+        ></parqet-deepmetrics-performance-view>
       `;
     }
     if (this._activeView === 'holdings') {
       return html`
-        <parqet-holdings-view
+        <parqet-deepmetrics-holdings-view
           .hass=${this.hass}
           .portfolio=${portfolio}
           .config=${this._config}
@@ -394,15 +394,15 @@ export class ParqetDeepMetricsCard extends LitElement {
           .error=${this._dataError}
           .interval=${this._interval}
           @interval-change=${this._onIntervalChange}
-        ></parqet-holdings-view>
+        ></parqet-deepmetrics-holdings-view>
       `;
     }
     return html`
-      <parqet-activities-view
+      <parqet-deepmetrics-activities-view
         .hass=${this.hass}
         .portfolio=${portfolio}
         .config=${this._config}
-      ></parqet-activities-view>
+      ></parqet-deepmetrics-activities-view>
     `;
   }
 

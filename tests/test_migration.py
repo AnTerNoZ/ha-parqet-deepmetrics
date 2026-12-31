@@ -205,8 +205,8 @@ async def test_rename_snapshot_store_preserves_data(
     """The 7-day rolling snapshot history survives the key rename."""
     from homeassistant.helpers.storage import Store
 
-    old_key = "parqet_snapshots_old"
-    new_key = "parqet_snapshots_new"
+    old_key = "parqet_deepmetrics_snapshots_old"
+    new_key = "parqet_deepmetrics_snapshots_new"
     payload: dict[str, Any] = {
         "snapshots": {"2026-05-10": {"total_value": 1234.5}}
     }
@@ -226,7 +226,7 @@ async def test_rename_snapshot_store_no_old_data_is_noop(
     hass: HomeAssistant,
 ) -> None:
     renamed = await rename_snapshot_store(
-        hass, "parqet_snapshots_missing", "parqet_snapshots_target"
+        hass, "parqet_deepmetrics_snapshots_missing", "parqet_deepmetrics_snapshots_target"
     )
     assert renamed is False
 
@@ -431,10 +431,10 @@ async def test_async_migrate_entry_renames_snapshot_stores(
 
     payload_a = {"snapshots": {"2026-05-12": {"total_value": 1000.0}}}
     payload_b = {"snapshots": {"2026-05-12": {"total_value": 2000.0}}}
-    await Store(hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_a01").async_save(
+    await Store(hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_a01").async_save(
         payload_a
     )
-    await Store(hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_a02").async_save(
+    await Store(hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_a02").async_save(
         payload_b
     )
 
@@ -442,26 +442,26 @@ async def test_async_migrate_entry_renames_snapshot_stores(
 
     assert (
         await Store(
-            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_p1"
+            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_p1"
         ).async_load()
         == payload_a
     )
     assert (
         await Store(
-            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_p2"
+            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_p2"
         ).async_load()
         == payload_b
     )
     # Old per-entry stores are gone
     assert (
         await Store(
-            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_a01"
+            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_a01"
         ).async_load()
         is None
     )
     assert (
         await Store(
-            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_snapshots_a02"
+            hass, _SNAPSHOT_STORAGE_VERSION, "parqet_deepmetrics_snapshots_a02"
         ).async_load()
         is None
     )

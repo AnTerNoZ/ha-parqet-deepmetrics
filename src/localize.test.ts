@@ -16,7 +16,7 @@ describe('frontend localization', () => {
     expect(t('views.holdings', hass)).toBe('Positionen');
     expect(t('performance.totalValue', hass)).toBe('Gesamtwert');
     expect(t('activities.transferIn', hass)).toBe('Übertrag Eingang');
-    expect(t('snapshot.name', hass)).toBe('Parqet Tages-Snapshot');
+    expect(t('snapshot.name', hass)).toBe('Parqet DeepMetrics Tages-Snapshot');
   });
 
   it('falls back to English for unsupported locales', () => {

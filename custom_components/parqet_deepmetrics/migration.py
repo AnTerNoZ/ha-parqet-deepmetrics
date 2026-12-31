@@ -264,8 +264,8 @@ async def async_migrate_entry(
     rename_tasks = [
         rename_snapshot_store(
             hass,
-            old_key=f"parqet_snapshots_{s.entry_id}",
-            new_key=f"parqet_snapshots_{portfolio_id}",
+            old_key=f"parqet_deepmetrics_snapshots_{s.entry_id}",
+            new_key=f"parqet_deepmetrics_snapshots_{portfolio_id}",
         )
         for s in siblings
         if (portfolio_id := s.data.get(CONF_PORTFOLIO_ID))

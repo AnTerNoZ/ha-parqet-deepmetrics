@@ -268,13 +268,13 @@ All options are configurable through the HA visual editor — no YAML required.
 
 Per-holding daily P&L based on a custom snapshot time instead of Parqet's fixed 1D close reference (e.g., 22:00 after US market close).
 
-The card (`custom:parqet-snapshot-card`) ships with built-in dark styling, sortable columns with sort indicators, a working `compact` mode, and two header actions: **Refresh** (`parqet_deepmetrics/get_snapshot`) to reload live quotes and **Take snapshot** (`parqet_deepmetrics/take_snapshot`) to store a new baseline for single portfolios.
+The card (`custom:parqet-deepmetrics-snapshot-card`) ships with built-in dark styling, sortable columns with sort indicators, a working `compact` mode, and two header actions: **Refresh** (`parqet_deepmetrics/get_snapshot`) to reload live quotes and **Take snapshot** (`parqet_deepmetrics/take_snapshot`) to store a new baseline for single portfolios.
 
 ### Setup
 
 1. Go to **Settings** > **Devices & Services** > **Parqet DeepMetrics** and open the options on the account entry
 2. Enable **Daily snapshots** and set your snapshot time
-3. Add `custom:parqet-snapshot-card` to a dashboard
+3. Add `custom:parqet-deepmetrics-snapshot-card` to a dashboard
 
 ### Snapshot Card Options
 

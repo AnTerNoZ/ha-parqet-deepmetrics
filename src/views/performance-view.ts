@@ -29,16 +29,16 @@ export class ParqetPerformanceView extends LitElement {
 
     return html`
       ${this.config?.show_interval_selector !== false ? html`
-        <parqet-interval-selector
+        <parqet-deepmetrics-interval-selector
           .hass=${this.hass}
           .selected=${this.interval}
           @interval-change=${(e: CustomEvent) =>
             this.dispatchEvent(new CustomEvent('interval-change', { detail: e.detail, bubbles: true, composed: true }))}
-        ></parqet-interval-selector>
+        ></parqet-deepmetrics-interval-selector>
       ` : ''}
 
       ${this.error ? html`<div class="error" role="alert">${this.error}</div>` : ''}
-      ${this.loading ? html`<parqet-loading-spinner .hass=${this.hass}></parqet-loading-spinner>` : ''}
+      ${this.loading ? html`<parqet-deepmetrics-loading-spinner .hass=${this.hass}></parqet-deepmetrics-loading-spinner>` : ''}
 
       ${d ? html`
         <div class="kpi-grid ${this.config?.compact ? 'compact' : ''}">
@@ -75,7 +75,7 @@ export class ParqetPerformanceView extends LitElement {
     ].filter((s) => s.value !== 0);
 
     if (segments.length === 0) return '';
-    return html`<parqet-stacked-bar .hass=${this.hass} .segments=${segments} .currencySymbol=${this._sym()}></parqet-stacked-bar>`;
+    return html`<parqet-deepmetrics-stacked-bar .hass=${this.hass} .segments=${segments} .currencySymbol=${this._sym()}></parqet-deepmetrics-stacked-bar>`;
   }
 
   static styles = css`
@@ -98,4 +98,4 @@ export class ParqetPerformanceView extends LitElement {
   `;
 }
 
-registerElement('parqet-performance-view', ParqetPerformanceView);
+registerElement('parqet-deepmetrics-performance-view', ParqetPerformanceView);

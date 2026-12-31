@@ -14,7 +14,7 @@ from homeassistant.helpers.config_entry_oauth2_flow import (
 
 from .const import AUTHORIZE_URL, CLIENT_ID, DOMAIN, TOKEN_URL
 
-PKCE_DATA_KEY = "parqet_pkce"
+PKCE_DATA_KEY = "parqet_deepmetrics_pkce"
 
 
 class ParqetOAuth2Implementation(LocalOAuth2Implementation):

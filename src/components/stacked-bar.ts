@@ -130,10 +130,10 @@ export class ParqetStackedBar extends LitElement {
   `;
 }
 
-registerElement('parqet-stacked-bar', ParqetStackedBar);
+registerElement('parqet-deepmetrics-stacked-bar', ParqetStackedBar);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-stacked-bar': ParqetStackedBar;
+    'parqet-deepmetrics-stacked-bar': ParqetStackedBar;
   }
 }

@@ -161,7 +161,7 @@ describe('ParqetSnapshotCard', () => {
   it('asks for a single portfolio instead of showing the first one of an account', () => {
     const sendMessagePromise = vi.fn();
     const card = new SnapshotCard();
-    card.setConfig({ type: 'custom:parqet-snapshot-card', device_id: 'total' });
+    card.setConfig({ type: 'custom:parqet-deepmetrics-snapshot-card', device_id: 'total' });
     card.hass = {
       states: {},
       devices: { total: { id: 'total', name: 'Parqet Account', identifiers: [['parqet_deepmetrics', 'account_total_e1']] } },
@@ -178,7 +178,7 @@ describe('ParqetSnapshotCard', () => {
     const hass = makeDiscoveryHass();
     const card = new SnapshotCard();
     card.hass = hass;
-    card.setConfig({ type: 'custom:parqet-snapshot-card', device_id: 'deleted_combined_device_id' });
+    card.setConfig({ type: 'custom:parqet-deepmetrics-snapshot-card', device_id: 'deleted_combined_device_id' });
 
     card._discoverPortfolio();
 

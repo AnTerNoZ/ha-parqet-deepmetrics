@@ -38,10 +38,10 @@ export class ParqetLoadingSpinner extends LitElement {
   `;
 }
 
-registerElement('parqet-loading-spinner', ParqetLoadingSpinner);
+registerElement('parqet-deepmetrics-loading-spinner', ParqetLoadingSpinner);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-loading-spinner': ParqetLoadingSpinner;
+    'parqet-deepmetrics-loading-spinner': ParqetLoadingSpinner;
   }
 }

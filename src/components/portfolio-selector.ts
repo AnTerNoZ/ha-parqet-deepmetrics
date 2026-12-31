@@ -57,10 +57,10 @@ export class ParqetPortfolioSelector extends LitElement {
   `;
 }
 
-registerElement('parqet-portfolio-selector', ParqetPortfolioSelector);
+registerElement('parqet-deepmetrics-portfolio-selector', ParqetPortfolioSelector);
 
 declare global {
   interface HTMLElementTagNameMap {
-    'parqet-portfolio-selector': ParqetPortfolioSelector;
+    'parqet-deepmetrics-portfolio-selector': ParqetPortfolioSelector;
   }
 }
