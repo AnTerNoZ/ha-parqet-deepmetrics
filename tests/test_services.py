@@ -18,10 +18,10 @@ from homeassistant.exceptions import (
 from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.api import ParqetConnectionError, ParqetRateLimitError
-from custom_components.parqet.const import DOMAIN
-from custom_components.parqet.frontend import CARD_JS_PATH
-from custom_components.parqet.services import (
+from custom_components.parqet_deepmetrics.api import ParqetConnectionError, ParqetRateLimitError
+from custom_components.parqet_deepmetrics.const import DOMAIN
+from custom_components.parqet_deepmetrics.frontend import CARD_JS_PATH
+from custom_components.parqet_deepmetrics.services import (
     ACTIVITY_TYPES,
     SERVICE_DUMP_DIAGNOSTICS,
     async_register_services,
@@ -33,7 +33,7 @@ from .conftest import MOCK_PERFORMANCE, MOCK_PORTFOLIO_ID
 async def test_async_register_services_registers_dump_diagnostics(
     hass: HomeAssistant,
 ) -> None:
-    """Calling async_register_services must expose parqet.dump_diagnostics."""
+    """Calling async_register_services must expose parqet_deepmetrics.dump_diagnostics."""
     async_register_services(hass)
     assert hass.services.has_service(DOMAIN, SERVICE_DUMP_DIAGNOSTICS)
 
@@ -52,7 +52,7 @@ async def test_dump_diagnostics_creates_persistent_notification(
     async_register_services(hass)
 
     with patch(
-        "custom_components.parqet.services.persistent_notification.async_create"
+        "custom_components.parqet_deepmetrics.services.persistent_notification.async_create"
     ) as create:
         await hass.services.async_call(
             DOMAIN, SERVICE_DUMP_DIAGNOSTICS, {}, blocking=True
@@ -79,7 +79,7 @@ async def test_dump_diagnostics_reveals_no_account_details(
     async_register_services(hass)
 
     with patch(
-        "custom_components.parqet.services.persistent_notification.async_create"
+        "custom_components.parqet_deepmetrics.services.persistent_notification.async_create"
     ) as create:
         await hass.services.async_call(
             DOMAIN, SERVICE_DUMP_DIAGNOSTICS, {}, blocking=True

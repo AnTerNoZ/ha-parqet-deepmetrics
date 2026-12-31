@@ -9,8 +9,8 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet import ParqetAccountRuntime
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics import ParqetAccountRuntime
+from custom_components.parqet_deepmetrics.const import (
     CONF_CURRENCY,
     CONF_ENTRY_TYPE,
     CONF_PORTFOLIO_META,
@@ -18,7 +18,7 @@ from custom_components.parqet.const import (
     DOMAIN,
     ENTRY_TYPE_COMBINED,
 )
-from custom_components.parqet.sensor import (
+from custom_components.parqet_deepmetrics.sensor import (
     AGGREGATE_SENSORS,
     ALL_SENSORS,
     ParqetAggregateSensor,
@@ -419,14 +419,14 @@ class TestDrawdownSensor:
 
         desc = next(d for d in ALL_SENSORS if d.key == "drawdown")
         assert desc.is_percentage is True
-        assert desc.entity_registry_enabled_default is False
+        assert desc.entity_registry_enabled_default is True
         assert desc.device_class is None
         assert desc.state_class is SensorStateClass.MEASUREMENT
         assert "drawdown" not in {d.key for d in AGGREGATE_SENSORS}
 
     def test_drawdown_sorts_by_date_and_mark_and_omits_ttwror(self) -> None:
         """Same-day entries resolve deterministically without trusting list order."""
-        from custom_components.parqet.sensor import _drawdown_attrs, _drawdown_value
+        from custom_components.parqet_deepmetrics.sensor import _drawdown_attrs, _drawdown_value
 
         payload = {
             "charts": [
@@ -484,7 +484,7 @@ class TestDrawdownSensor:
 
     def test_drawdown_handles_missing_and_invalid_values(self) -> None:
         """Missing charts or boolean values must not crash or skew max_drawdown."""
-        from custom_components.parqet.sensor import _drawdown_attrs, _drawdown_value
+        from custom_components.parqet_deepmetrics.sensor import _drawdown_attrs, _drawdown_value
 
         assert _drawdown_value({}) is None
         assert _drawdown_attrs({}) is None
@@ -512,7 +512,7 @@ class TestDrawdownSensor:
         """ParqetSensor delegates extra attributes when custom_attrs_fn is set."""
         from types import SimpleNamespace
 
-        from custom_components.parqet.sensor import ParqetSensor
+        from custom_components.parqet_deepmetrics.sensor import ParqetSensor
 
         desc = next(d for d in ALL_SENSORS if d.key == "drawdown")
         fake = SimpleNamespace(

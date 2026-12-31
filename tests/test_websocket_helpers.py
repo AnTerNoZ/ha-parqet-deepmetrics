@@ -11,9 +11,9 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet import ParqetAccountRuntime, ParqetCombinedRuntime
-from custom_components.parqet.api import ParqetApiError
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics import ParqetAccountRuntime, ParqetCombinedRuntime
+from custom_components.parqet_deepmetrics.api import ParqetApiError
+from custom_components.parqet_deepmetrics.const import (
     CONF_CURRENCY,
     CONF_ENTRY_TYPE,
     CONF_PORTFOLIO_META,
@@ -21,8 +21,8 @@ from custom_components.parqet.const import (
     DOMAIN,
     ENTRY_TYPE_COMBINED,
 )
-from custom_components.parqet.snapshot_ws import combined_snapshot_data
-from custom_components.parqet.websocket_api import (
+from custom_components.parqet_deepmetrics.snapshot_ws import combined_snapshot_data
+from custom_components.parqet_deepmetrics.websocket_api import (
     CombinedUnavailableError,
     _async_fetch_performance,
     _async_get_combined_performance,

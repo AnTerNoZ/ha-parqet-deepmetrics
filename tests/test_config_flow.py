@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.const import (
     CONF_CURRENCY,
     CONF_ENTRY_TYPE,
     CONF_PORTFOLIO_IDS,
@@ -28,7 +28,7 @@ from .conftest import (
     token_endpoint_response_error,
 )
 
-MANIFEST_PATH = Path("custom_components/parqet/manifest.json")
+MANIFEST_PATH = Path("custom_components/parqet_deepmetrics/manifest.json")
 
 
 def _add_account_entry(
@@ -220,9 +220,9 @@ async def test_reauth_confirm_proceeds(
     result = await mock_config_entry.start_reauth_flow(hass)
 
     with patch(
-        "custom_components.parqet.config_flow.config_entry_oauth2_flow"
+        "custom_components.parqet_deepmetrics.config_flow.config_entry_oauth2_flow"
         ".async_get_implementations",
-        return_value={"parqet": AsyncMock()},
+        return_value={"parqet_deepmetrics": AsyncMock()},
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"], user_input={}
@@ -247,16 +247,16 @@ async def _finish_user_oauth_flow(
     assert flow is not None
 
     with patch(
-        "custom_components.parqet.config_flow.aiohttp_client.async_get_clientsession",
+        "custom_components.parqet_deepmetrics.config_flow.aiohttp_client.async_get_clientsession",
     ), patch(
-        "custom_components.parqet.config_flow.ParqetApiClient",
+        "custom_components.parqet_deepmetrics.config_flow.ParqetApiClient",
     ) as mock_api_cls:
         mock_api = mock_api_cls.return_value
         mock_api.async_get_user = AsyncMock(return_value=user_info)
         mock_api.async_list_portfolios = AsyncMock(return_value=portfolios)
         return await flow.async_oauth_create_entry(
             {
-                "auth_implementation": "parqet",
+                "auth_implementation": "parqet_deepmetrics",
                 "token": {
                     "access_token": "new_access",
                     "refresh_token": "new_refresh",
@@ -300,7 +300,7 @@ async def test_second_parqet_account_can_be_added_and_gets_disambiguated_title(
         version=2,
         minor_version=1,
         data={
-            "auth_implementation": "parqet",
+            "auth_implementation": "parqet_deepmetrics",
             "token": {"access_token": "old"},
             "user_id": "first_user",
             "portfolio_ids": ["first_portfolio"],
@@ -389,7 +389,7 @@ async def test_reauth_updates_token_in_place(
     original_portfolio_ids = list(mock_config_entry.data["portfolio_ids"])
 
     new_oauth_data = {
-        "auth_implementation": "parqet",
+        "auth_implementation": "parqet_deepmetrics",
         "token": {
             "access_token": "fresh_token",
             "refresh_token": "fresh_refresh",
@@ -404,9 +404,9 @@ async def test_reauth_updates_token_in_place(
     assert flow is not None
 
     with patch(
-        "custom_components.parqet.config_flow.aiohttp_client.async_get_clientsession",
+        "custom_components.parqet_deepmetrics.config_flow.aiohttp_client.async_get_clientsession",
     ), patch(
-        "custom_components.parqet.config_flow.ParqetApiClient",
+        "custom_components.parqet_deepmetrics.config_flow.ParqetApiClient",
     ) as mock_api_cls:
         mock_api = mock_api_cls.return_value
         mock_api.async_get_user = AsyncMock(return_value=MOCK_USER_INFO)
@@ -439,19 +439,19 @@ async def _start_reconfigure(
     """Drive `async_step_reconfigure` with a mocked API listing `live_portfolios`."""
     with (
         patch(
-            "custom_components.parqet.config_flow.config_entry_oauth2_flow"
+            "custom_components.parqet_deepmetrics.config_flow.config_entry_oauth2_flow"
             ".async_get_config_entry_implementation",
             return_value=AsyncMock(),
         ),
         patch(
-            "custom_components.parqet.config_flow.config_entry_oauth2_flow.OAuth2Session",
+            "custom_components.parqet_deepmetrics.config_flow.config_entry_oauth2_flow.OAuth2Session",
             return_value=AsyncMock(token={"access_token": "valid"}),
         ),
         patch(
-            "custom_components.parqet.config_flow.aiohttp_client.async_get_clientsession",
+            "custom_components.parqet_deepmetrics.config_flow.aiohttp_client.async_get_clientsession",
         ),
         patch(
-            "custom_components.parqet.config_flow.ParqetApiClient",
+            "custom_components.parqet_deepmetrics.config_flow.ParqetApiClient",
         ) as mock_api_cls,
     ):
         mock_api = mock_api_cls.return_value
@@ -543,16 +543,16 @@ async def _start_reconfigure_with_refresh_error(
 
     with (
         patch(
-            "custom_components.parqet.config_flow.config_entry_oauth2_flow"
+            "custom_components.parqet_deepmetrics.config_flow.config_entry_oauth2_flow"
             ".async_get_config_entry_implementation",
             return_value=AsyncMock(),
         ),
         patch(
-            "custom_components.parqet.config_flow.config_entry_oauth2_flow.OAuth2Session",
+            "custom_components.parqet_deepmetrics.config_flow.config_entry_oauth2_flow.OAuth2Session",
             return_value=oauth_session,
         ),
         patch(
-            "custom_components.parqet.config_flow.aiohttp_client.async_get_clientsession",
+            "custom_components.parqet_deepmetrics.config_flow.aiohttp_client.async_get_clientsession",
         ),
     ):
         return await entry.start_reconfigure_flow(hass)

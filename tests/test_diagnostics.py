@@ -8,8 +8,8 @@ from homeassistant.components.diagnostics import REDACTED
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet import ParqetCombinedRuntime
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics import ParqetCombinedRuntime
+from custom_components.parqet_deepmetrics.const import (
     COMBINED_UNIQUE_ID,
     CONF_CURRENCY,
     CONF_ENTRY_TYPE,
@@ -17,7 +17,7 @@ from custom_components.parqet.const import (
     DOMAIN,
     ENTRY_TYPE_COMBINED,
 )
-from custom_components.parqet.diagnostics import async_get_config_entry_diagnostics
+from custom_components.parqet_deepmetrics.diagnostics import async_get_config_entry_diagnostics
 
 from .conftest import MOCK_PORTFOLIO_ID, MOCK_PORTFOLIO_NAME, MOCK_USER_ID
 

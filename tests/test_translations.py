@@ -8,7 +8,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).parents[1]
-TRANSLATIONS = ROOT / "custom_components" / "parqet" / "translations"
+TRANSLATIONS = ROOT / "custom_components" / "parqet_deepmetrics" / "translations"
 
 
 def _load(path: Path) -> dict[str, Any]:

@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from homeassistant.core import HomeAssistant
 
-from custom_components.parqet.frontend import (
+from custom_components.parqet_deepmetrics.frontend import (
     CARD_JS_URL,
     ParqetCardJsView,
     _async_register_lovelace_resource,
@@ -151,9 +151,9 @@ class TestAsyncRegisterFrontend:
             at_start_callbacks.append(cb)
 
         with (
-            patch("custom_components.parqet.frontend.CARD_JS_PATH") as mock_path,
-            patch("custom_components.parqet.frontend.add_extra_js_url"),
-            patch("custom_components.parqet.frontend.async_at_started", side_effect=capture_at_started),
+            patch("custom_components.parqet_deepmetrics.frontend.CARD_JS_PATH") as mock_path,
+            patch("custom_components.parqet_deepmetrics.frontend.add_extra_js_url"),
+            patch("custom_components.parqet_deepmetrics.frontend.async_at_started", side_effect=capture_at_started),
         ):
             mock_path.exists.return_value = True
             await async_register_frontend(hass)
@@ -183,9 +183,9 @@ class TestAsyncRegisterFrontend:
         hass.is_running = True
 
         with (
-            patch("custom_components.parqet.frontend.CARD_JS_PATH") as mock_path,
-            patch("custom_components.parqet.frontend.add_extra_js_url"),
-            patch("custom_components.parqet.frontend.async_at_started"),
+            patch("custom_components.parqet_deepmetrics.frontend.CARD_JS_PATH") as mock_path,
+            patch("custom_components.parqet_deepmetrics.frontend.add_extra_js_url"),
+            patch("custom_components.parqet_deepmetrics.frontend.async_at_started"),
         ):
             mock_path.exists.return_value = True
             await async_register_frontend(hass)

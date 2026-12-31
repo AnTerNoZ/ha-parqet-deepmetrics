@@ -11,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 from yarl import URL
 
-from custom_components.parqet.const import DOMAIN
+from custom_components.parqet_deepmetrics.const import DOMAIN
 
 
 def token_endpoint_response_error(status: int) -> aiohttp.ClientResponseError:
@@ -36,7 +36,7 @@ MOCK_USER_ID = "test_user_456"
 MOCK_CURRENCY = "EUR"
 
 MOCK_CONFIG_DATA = {
-    "auth_implementation": "parqet",
+    "auth_implementation": "parqet_deepmetrics",
     "token": {
         "access_token": "mock_access_token",
         "refresh_token": "mock_refresh_token",
@@ -216,7 +216,7 @@ def mock_config_entry(hass: HomeAssistant) -> MockConfigEntry:
 def mock_setup_entry() -> Generator[AsyncMock]:
     """Prevent actual setup during config flow tests."""
     with patch(
-        "custom_components.parqet.async_setup_entry",
+        "custom_components.parqet_deepmetrics.async_setup_entry",
         return_value=True,
     ) as mock:
         yield mock
@@ -226,7 +226,7 @@ def mock_setup_entry() -> Generator[AsyncMock]:
 def mock_parqet_api() -> Generator[AsyncMock]:
     """Create a mock ParqetApiClient with default responses."""
     with patch(
-        "custom_components.parqet.ParqetApiClient", autospec=True
+        "custom_components.parqet_deepmetrics.ParqetApiClient", autospec=True
     ) as mock_cls:
         client = mock_cls.return_value
         client.async_get_user.return_value = MOCK_USER_INFO
@@ -245,15 +245,15 @@ async def init_integration(
     """Set up the Parqet integration for testing."""
     with (
         patch(
-            "custom_components.parqet.async_setup",
+            "custom_components.parqet_deepmetrics.async_setup",
             return_value=True,
         ),
         patch(
-            "custom_components.parqet.config_entry_oauth2_flow"
+            "custom_components.parqet_deepmetrics.config_entry_oauth2_flow"
             ".async_get_config_entry_implementation",
         ),
         patch(
-            "custom_components.parqet.config_entry_oauth2_flow.OAuth2Session",
+            "custom_components.parqet_deepmetrics.config_entry_oauth2_flow.OAuth2Session",
             return_value=AsyncMock(token={"access_token": "mock_token"}),
         ),
         patch(
@@ -261,7 +261,7 @@ async def init_integration(
             return_value=True,
         ),
         patch(
-            "custom_components.parqet.aiohttp_client.async_get_clientsession",
+            "custom_components.parqet_deepmetrics.aiohttp_client.async_get_clientsession",
         ),
     ):
         # Provide a mock HTTP server so the core calendar component's
@@ -275,7 +275,7 @@ async def init_integration(
 
         from homeassistant.setup import async_setup_component
 
-        manifest_path = Path("custom_components/parqet/manifest.json")
+        manifest_path = Path("custom_components/parqet_deepmetrics/manifest.json")
         original = manifest_path.read_text()
         manifest_data = json.loads(original)
         manifest_data["dependencies"] = []

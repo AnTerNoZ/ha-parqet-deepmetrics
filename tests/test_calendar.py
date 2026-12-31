@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from custom_components.parqet.api import ParqetApiError
-from custom_components.parqet.calendar import (
+from custom_components.parqet_deepmetrics.api import ParqetApiError
+from custom_components.parqet_deepmetrics.calendar import (
     CALENDAR_ACTIVITY_CACHE_TTL,
     ParqetActivityCalendar,
     _activity_to_event,

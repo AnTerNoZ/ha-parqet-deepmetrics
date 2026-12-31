@@ -10,7 +10,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 
-from custom_components.parqet.api import (
+from custom_components.parqet_deepmetrics.api import (
     DEFAULT_RATE_LIMIT_COOLDOWN,
     MAX_RATE_LIMIT_COOLDOWN,
     ParqetAccessDeniedError,
@@ -22,7 +22,7 @@ from custom_components.parqet.api import (
     RateLimitState,
     _handle_response,
 )
-from custom_components.parqet.rate_limit import async_get_rate_limit_state
+from custom_components.parqet_deepmetrics.rate_limit import async_get_rate_limit_state
 
 from .conftest import token_endpoint_response_error
 

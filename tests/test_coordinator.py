@@ -10,12 +10,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
-from custom_components.parqet.api import (
+from custom_components.parqet_deepmetrics.api import (
     ParqetApiError,
     ParqetAuthError,
     ParqetConnectionError,
 )
-from custom_components.parqet.coordinator import (
+from custom_components.parqet_deepmetrics.coordinator import (
     ParqetDataUpdateCoordinator,
     common_currency,
 )

@@ -10,12 +10,12 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import issue_registry as ir
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.const import (
     CONF_PORTFOLIO_IDS,
     CONF_PORTFOLIO_META,
     DOMAIN,
 )
-from custom_components.parqet.portfolio_sync import (
+from custom_components.parqet_deepmetrics.portfolio_sync import (
     _missing_issue_id,
     async_reconcile_portfolios,
 )
@@ -31,7 +31,7 @@ def _make_entry(
         domain=DOMAIN,
         title="Test Account",
         data={
-            "auth_implementation": "parqet",
+            "auth_implementation": "parqet_deepmetrics",
             "token": {"access_token": "x", "expires_at": 99999999999},
             "user_id": "user_x",
             CONF_PORTFOLIO_IDS: portfolio_ids,

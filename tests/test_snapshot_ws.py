@@ -8,8 +8,8 @@ import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 
-from custom_components.parqet.const import DOMAIN
-from custom_components.parqet.snapshot_ws import (
+from custom_components.parqet_deepmetrics.const import DOMAIN
+from custom_components.parqet_deepmetrics.snapshot_ws import (
     _async_get_snapshot,
     _async_purge_snapshots,
     _async_take_snapshot,
@@ -73,13 +73,13 @@ def _make_connection() -> MagicMock:
 
 
 class TestWsGetSnapshot:
-    """Test parqet/get_snapshot WS command."""
+    """Test parqet_deepmetrics/get_snapshot WS command."""
 
     @pytest.mark.asyncio
     async def test_returns_snapshot_data(self) -> None:
         hass, mgr = _make_hass_with_snapshot_manager()
         connection = _make_connection()
-        msg = {"id": 1, "type": "parqet/get_snapshot", "entry_id": "entry1"}
+        msg = {"id": 1, "type": "parqet_deepmetrics/get_snapshot", "entry_id": "entry1"}
 
         await _async_get_snapshot(hass, connection, msg)
 
@@ -98,7 +98,7 @@ class TestWsGetSnapshot:
         hass.data = {}
 
         connection = _make_connection()
-        msg = {"id": 1, "type": "parqet/get_snapshot", "entry_id": "entry1"}
+        msg = {"id": 1, "type": "parqet_deepmetrics/get_snapshot", "entry_id": "entry1"}
 
         await _async_get_snapshot(hass, connection, msg)
 
@@ -114,7 +114,7 @@ class TestWsGetSnapshot:
         hass.data = {}
 
         connection = _make_connection()
-        msg = {"id": 1, "type": "parqet/get_snapshot", "entry_id": "bogus"}
+        msg = {"id": 1, "type": "parqet_deepmetrics/get_snapshot", "entry_id": "bogus"}
 
         await _async_get_snapshot(hass, connection, msg)
 
@@ -122,13 +122,13 @@ class TestWsGetSnapshot:
 
 
 class TestWsTakeSnapshot:
-    """Test parqet/take_snapshot WS command."""
+    """Test parqet_deepmetrics/take_snapshot WS command."""
 
     @pytest.mark.asyncio
     async def test_triggers_snapshot(self) -> None:
         hass, mgr = _make_hass_with_snapshot_manager()
         connection = _make_connection()
-        msg = {"id": 2, "type": "parqet/take_snapshot", "entry_id": "entry1"}
+        msg = {"id": 2, "type": "parqet_deepmetrics/take_snapshot", "entry_id": "entry1"}
 
         await _async_take_snapshot(hass, connection, msg)
 
@@ -137,13 +137,13 @@ class TestWsTakeSnapshot:
 
 
 class TestWsPurgeSnapshots:
-    """Test parqet/purge_snapshots WS command."""
+    """Test parqet_deepmetrics/purge_snapshots WS command."""
 
     @pytest.mark.asyncio
     async def test_purges_snapshots(self) -> None:
         hass, mgr = _make_hass_with_snapshot_manager()
         connection = _make_connection()
-        msg = {"id": 3, "type": "parqet/purge_snapshots", "entry_id": "entry1"}
+        msg = {"id": 3, "type": "parqet_deepmetrics/purge_snapshots", "entry_id": "entry1"}
 
         await _async_purge_snapshots(hass, connection, msg)
 

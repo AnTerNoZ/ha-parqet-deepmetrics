@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from custom_components.parqet.snapshot import SnapshotManager
+from custom_components.parqet_deepmetrics.snapshot import SnapshotManager
 
 MOCK_HOLDINGS = [
     {
@@ -230,7 +230,7 @@ class TestPruning:
             }
         }
 
-        with patch("custom_components.parqet.snapshot.dt_util") as mock_dt:
+        with patch("custom_components.parqet_deepmetrics.snapshot.dt_util") as mock_dt:
             mock_dt.now.return_value = datetime(2026, 3, 10)
             await mgr.async_take_snapshot()
 
@@ -261,7 +261,7 @@ class TestGetSnapshotData:
             }
         }
 
-        with patch("custom_components.parqet.snapshot.dt_util") as mock_dt:
+        with patch("custom_components.parqet_deepmetrics.snapshot.dt_util") as mock_dt:
             mock_dt.now.return_value = datetime(2026, 4, 9)
             result = mgr.get_snapshot_data()
 
@@ -304,7 +304,7 @@ class TestGetSnapshotData:
             }
         }
 
-        with patch("custom_components.parqet.snapshot.dt_util") as mock_dt:
+        with patch("custom_components.parqet_deepmetrics.snapshot.dt_util") as mock_dt:
             mock_dt.now.return_value = datetime(2026, 4, 9)
             result = mgr.get_snapshot_data()
 
@@ -329,7 +329,7 @@ class TestGetSnapshotData:
             }
         }
 
-        with patch("custom_components.parqet.snapshot.dt_util") as mock_dt:
+        with patch("custom_components.parqet_deepmetrics.snapshot.dt_util") as mock_dt:
             mock_dt.now.return_value = datetime(2026, 4, 9)
             result = mgr.get_snapshot_data()
 

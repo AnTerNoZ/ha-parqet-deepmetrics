@@ -21,10 +21,10 @@ jobs:
 
       - name: Create release archive
         run: |
-          zip -r parqet.zip custom_components/parqet/
+          zip -r parqet_deepmetrics.zip custom_components/parqet_deepmetrics/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: parqet.zip
+          files: parqet_deepmetrics.zip
           generate_release_notes: true

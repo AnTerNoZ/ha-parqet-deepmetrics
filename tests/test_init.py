@@ -18,13 +18,13 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet import (
+from custom_components.parqet_deepmetrics import (
     ParqetAccountRuntime,
     _migrate_combined_registry_ownership,
     async_setup_entry,
 )
-from custom_components.parqet.api import ParqetAccessDeniedError, ParqetConnectionError
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.api import ParqetAccessDeniedError, ParqetConnectionError
+from custom_components.parqet_deepmetrics.const import (
     CONF_CURRENCY,
     CONF_ENTRY_TYPE,
     CONF_INTERVAL,
@@ -36,8 +36,8 @@ from custom_components.parqet.const import (
     ENTRY_TYPE_COMBINED,
     SIGNAL_ACCOUNTS_UPDATED,
 )
-from custom_components.parqet.coordinator import ParqetDataUpdateCoordinator
-from custom_components.parqet.portfolio_sync import _missing_issue_id
+from custom_components.parqet_deepmetrics.coordinator import ParqetDataUpdateCoordinator
+from custom_components.parqet_deepmetrics.portfolio_sync import _missing_issue_id
 
 from .conftest import (
     MOCK_PORTFOLIO_ID,
@@ -86,7 +86,7 @@ async def test_unload_entry(
     init_integration: MockConfigEntry,
 ) -> None:
     """Test config entry unload cleans up platforms."""
-    from custom_components.parqet import async_unload_entry
+    from custom_components.parqet_deepmetrics import async_unload_entry
 
     result = await async_unload_entry(hass, init_integration)
     assert result is True
@@ -97,7 +97,7 @@ async def test_unload_cancels_inflight_performance_request(
     init_integration: MockConfigEntry,
 ) -> None:
     """Unloading an account cannot leave a shared API request running."""
-    from custom_components.parqet import async_unload_entry
+    from custom_components.parqet_deepmetrics import async_unload_entry
 
     started = asyncio.Event()
     release = asyncio.Event()
@@ -127,7 +127,7 @@ async def test_account_notifies_combined_only_after_loaded_state(
     init_integration: MockConfigEntry,
 ) -> None:
     """A replacement account runtime is announced after HA marks it loaded."""
-    with patch("custom_components.parqet.async_dispatcher_send") as send:
+    with patch("custom_components.parqet_deepmetrics.async_dispatcher_send") as send:
         init_integration._async_set_state(
             hass,
             ConfigEntryState.SETUP_IN_PROGRESS,
@@ -329,7 +329,7 @@ async def test_v1_entry_awaiting_merge_is_not_set_up(
     entry.add_to_hass(hass)
 
     with (
-        patch("custom_components.parqet.ParqetApiClient") as api,
+        patch("custom_components.parqet_deepmetrics.ParqetApiClient") as api,
         pytest.raises(ConfigEntryNotReady),
     ):
         await async_setup_entry(hass, entry)
@@ -384,7 +384,7 @@ def _strip_manifest_deps() -> tuple[Path, str]:
 
     Returns (path, original_content) so the caller can restore on teardown.
     """
-    path = Path("custom_components/parqet/manifest.json")
+    path = Path("custom_components/parqet_deepmetrics/manifest.json")
     original = path.read_text()
     data = json.loads(original)
     data["dependencies"] = []
@@ -404,15 +404,15 @@ async def _setup_entry_with_portfolios(
     try:
         with (
             patch(
-                "custom_components.parqet.async_setup",
+                "custom_components.parqet_deepmetrics.async_setup",
                 return_value=True,
             ),
             patch(
-                "custom_components.parqet.config_entry_oauth2_flow"
+                "custom_components.parqet_deepmetrics.config_entry_oauth2_flow"
                 ".async_get_config_entry_implementation",
             ),
             patch(
-                "custom_components.parqet.config_entry_oauth2_flow.OAuth2Session",
+                "custom_components.parqet_deepmetrics.config_entry_oauth2_flow.OAuth2Session",
                 return_value=AsyncMock(token={"access_token": "mock_token"}),
             ),
             patch(
@@ -420,10 +420,10 @@ async def _setup_entry_with_portfolios(
                 return_value=True,
             ),
             patch(
-                "custom_components.parqet.aiohttp_client.async_get_clientsession",
+                "custom_components.parqet_deepmetrics.aiohttp_client.async_get_clientsession",
             ),
             patch(
-                "custom_components.parqet.ParqetApiClient", autospec=True
+                "custom_components.parqet_deepmetrics.ParqetApiClient", autospec=True
             ) as mock_cls,
         ):
             hass.http = MagicMock()
@@ -447,7 +447,7 @@ async def test_setup_prunes_deleted_portfolio_and_keeps_entry_loaded(
         domain=DOMAIN,
         title="Mixed Account",
         data={
-            "auth_implementation": "parqet",
+            "auth_implementation": "parqet_deepmetrics",
             "token": {"access_token": "x", "expires_at": 99999999999},
             "user_id": MOCK_USER_ID,
             CONF_PORTFOLIO_IDS: [MOCK_PORTFOLIO_ID, dead_id],
@@ -491,7 +491,7 @@ async def test_setup_fails_cleanly_when_all_portfolios_gone(
         domain=DOMAIN,
         title="Dead Account",
         data={
-            "auth_implementation": "parqet",
+            "auth_implementation": "parqet_deepmetrics",
             "token": {"access_token": "x", "expires_at": 99999999999},
             "user_id": MOCK_USER_ID,
             CONF_PORTFOLIO_IDS: [MOCK_PORTFOLIO_ID],
@@ -545,15 +545,15 @@ async def _setup_entry_with_token_refresh_error(
     try:
         with (
             patch(
-                "custom_components.parqet.async_setup",
+                "custom_components.parqet_deepmetrics.async_setup",
                 return_value=True,
             ),
             patch(
-                "custom_components.parqet.config_entry_oauth2_flow"
+                "custom_components.parqet_deepmetrics.config_entry_oauth2_flow"
                 ".async_get_config_entry_implementation",
             ),
             patch(
-                "custom_components.parqet.config_entry_oauth2_flow.OAuth2Session",
+                "custom_components.parqet_deepmetrics.config_entry_oauth2_flow.OAuth2Session",
                 return_value=oauth_session,
             ),
             patch(
@@ -561,7 +561,7 @@ async def _setup_entry_with_token_refresh_error(
                 return_value=True,
             ),
             patch(
-                "custom_components.parqet.aiohttp_client.async_get_clientsession",
+                "custom_components.parqet_deepmetrics.aiohttp_client.async_get_clientsession",
             ),
         ):
             hass.http = MagicMock()
@@ -631,7 +631,7 @@ async def test_setup_uses_the_installation_wide_rate_limit_state(
     HA rebuilds the client on every setup retry, so a per-instance deadline is
     discarded on exactly the retry path it exists to stop.
     """
-    from custom_components.parqet.api import RateLimitState
-    from custom_components.parqet.rate_limit import RATE_LIMIT_STATE_KEY
+    from custom_components.parqet_deepmetrics.api import RateLimitState
+    from custom_components.parqet_deepmetrics.rate_limit import RATE_LIMIT_STATE_KEY
 
     assert isinstance(hass.data.get(RATE_LIMIT_STATE_KEY), RateLimitState)

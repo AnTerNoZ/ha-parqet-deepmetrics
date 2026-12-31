@@ -12,8 +12,8 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.api import ParqetApiClient, ParqetConnectionError
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.api import ParqetApiClient, ParqetConnectionError
+from custom_components.parqet_deepmetrics.const import (
     CONF_PORTFOLIO_IDS,
     CONF_PORTFOLIO_META,
     DOMAIN,
@@ -58,7 +58,7 @@ async def _setup(
     """Set up (or reload) an account tracking one portfolio per given currency."""
     data = {
         **(entry.data if entry else {}),
-        "auth_implementation": "parqet",
+        "auth_implementation": "parqet_deepmetrics",
         "token": {"access_token": "x", "expires_at": 99999999999},
         "user_id": "user",
         CONF_PORTFOLIO_IDS: list(currencies),
@@ -70,20 +70,20 @@ async def _setup(
     api.async_list_portfolios.return_value = [{"id": pid} for pid in currencies]
     hass.http = MagicMock()
     with (
-        patch("custom_components.parqet.async_setup", return_value=True),
+        patch("custom_components.parqet_deepmetrics.async_setup", return_value=True),
         patch("homeassistant.components.http.async_setup", return_value=True),
         patch("homeassistant.setup.async_process_deps_reqs"),
         patch("homeassistant.setup._async_process_dependencies", return_value=[]),
         patch(
-            "custom_components.parqet.config_entry_oauth2_flow"
+            "custom_components.parqet_deepmetrics.config_entry_oauth2_flow"
             ".async_get_config_entry_implementation"
         ),
         patch(
-            "custom_components.parqet.config_entry_oauth2_flow.OAuth2Session",
+            "custom_components.parqet_deepmetrics.config_entry_oauth2_flow.OAuth2Session",
             return_value=AsyncMock(token={"access_token": "x"}),
         ),
-        patch("custom_components.parqet.aiohttp_client.async_get_clientsession"),
-        patch("custom_components.parqet.ParqetApiClient", return_value=api),
+        patch("custom_components.parqet_deepmetrics.aiohttp_client.async_get_clientsession"),
+        patch("custom_components.parqet_deepmetrics.ParqetApiClient", return_value=api),
     ):
         if entry is None:
             entry = MockConfigEntry(

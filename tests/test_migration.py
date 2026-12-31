@@ -11,13 +11,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.const import (
     CONF_CURRENCY,
     CONF_PORTFOLIO_ID,
     CONF_PORTFOLIO_NAME,
     DOMAIN,
 )
-from custom_components.parqet.migration import (
+from custom_components.parqet_deepmetrics.migration import (
     _SNAPSHOT_STORAGE_VERSION,
     async_migrate_entry,
     build_v2_data,
@@ -357,7 +357,7 @@ async def test_async_migrate_entry_primary_merges_siblings(
         e.add_to_hass(hass)
 
     with patch(
-        "custom_components.parqet.migration.ConfigEntry.async_start_reauth"
+        "custom_components.parqet_deepmetrics.migration.ConfigEntry.async_start_reauth"
     ) as start_reauth:
         ok = await async_migrate_entry(hass, a)
 
@@ -409,7 +409,7 @@ async def test_async_migrate_entry_all_expired_triggers_reauth(
     b.add_to_hass(hass)
 
     with patch(
-        "custom_components.parqet.migration.ConfigEntry.async_start_reauth"
+        "custom_components.parqet_deepmetrics.migration.ConfigEntry.async_start_reauth"
     ) as start_reauth:
         ok = await async_migrate_entry(hass, a)
 

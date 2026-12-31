@@ -14,14 +14,14 @@ from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.parqet.const import (
+from custom_components.parqet_deepmetrics.const import (
     CONF_EXCLUDED_HOLDINGS,
     CONF_INTERVAL,
     CONF_SCAN_INTERVAL,
     DOMAIN,
 )
-from custom_components.parqet.diagnostics import async_get_config_entry_diagnostics
-from custom_components.parqet.sensor import (
+from custom_components.parqet_deepmetrics.diagnostics import async_get_config_entry_diagnostics
+from custom_components.parqet_deepmetrics.sensor import (
     AGGREGATE_SENSORS,
     ALL_SENSORS,
     EXCLUSION_SENSORS,
