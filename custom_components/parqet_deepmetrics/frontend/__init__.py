@@ -16,7 +16,7 @@ _LOGGER = logging.getLogger(__name__)
 
 FRONTEND_DIR = Path(__file__).parent
 CARD_JS_PATH = FRONTEND_DIR / "parqet-card.js"
-CARD_JS_URL = "/parqet/parqet-card.js"
+CARD_JS_URL = "/parqet_deepmetrics/parqet-card.js"
 _MANIFEST = FRONTEND_DIR.parent / "manifest.json"
 
 
@@ -36,7 +36,7 @@ class ParqetCardJsView(HomeAssistantView):
     cache responses under heuristic policies. A transient bad/partial response
     could then poison the cache for the life of the URL — and our URL only
     changes on version bump, so users would see "custom element doesn't exist:
-    parqet-companion-card" until they upgrade HA. `no-cache` lets the browser
+    parqet-deepmetrics-card" until they upgrade HA. `no-cache` lets the browser
     and service worker keep a cached copy but forces them to revalidate it on
     every use. aiohttp's `FileResponse` already emits a strong ETag from
     (mtime_ns, size) and handles `If-None-Match` → 304, so the body is only
@@ -45,8 +45,8 @@ class ParqetCardJsView(HomeAssistantView):
       - same-version reloads pay only a tiny 304 round-trip (no body).
     """
 
-    url = "/parqet/parqet-card.js"
-    name = "parqet:card-js"
+    url = "/parqet_deepmetrics/parqet-card.js"
+    name = "parqet_deepmetrics:card-js"
     requires_auth = False
 
     def __init__(self, js_path: Path) -> None:
@@ -140,7 +140,7 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
     version = await hass.async_add_executor_job(_read_manifest_version)
     versioned_url = f"{CARD_JS_URL}?v={version}"
 
-    # Serve the JS at /parqet/parqet-card.js with Cache-Control: no-store, so
+    # Serve the JS at /parqet_deepmetrics/parqet-card.js with Cache-Control: no-store, so
     # the browser/service worker can never cache a poisoned response. See the
     # ParqetCardJsView docstring for the failure mode this guards against.
     hass.http.register_view(ParqetCardJsView(CARD_JS_PATH))

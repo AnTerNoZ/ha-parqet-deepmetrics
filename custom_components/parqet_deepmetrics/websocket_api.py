@@ -362,7 +362,7 @@ def async_register_websocket_api(hass: HomeAssistant) -> None:
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/get_holdings",
+        vol.Required("type"): "parqet_deepmetrics/get_holdings",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
     }
@@ -385,7 +385,7 @@ def ws_get_holdings(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/get_activities",
+        vol.Required("type"): "parqet_deepmetrics/get_activities",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
         vol.Optional("activity_type"): [str],
@@ -426,7 +426,7 @@ async def ws_get_activities(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/get_performance",
+        vol.Required("type"): "parqet_deepmetrics/get_performance",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
         vol.Optional("portfolio_ids"): [str],

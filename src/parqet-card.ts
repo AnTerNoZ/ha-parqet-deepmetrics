@@ -38,7 +38,7 @@ if (!w['customCards'].some((c: { type: string }) => c.type === 'parqet-companion
     name: 'Parqet Companion',
     description: t('card.description'),
     preview: true,
-    documentationURL: 'https://github.com/cubinet-code/ha-parqet-companion',
+    documentationURL: 'https://github.com/AnTerNoZ/ha-parqet-deepmetrics',
   });
 }
 

@@ -152,7 +152,7 @@ async def _async_get_snapshot(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/get_snapshot",
+        vol.Required("type"): "parqet_deepmetrics/get_snapshot",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
     }

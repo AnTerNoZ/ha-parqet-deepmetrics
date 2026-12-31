@@ -5,7 +5,7 @@ for entity attributes, for use in scripts, automations and template sensors.
 
 `parqet.dump_diagnostics` writes a snapshot of
 frontend registration state + per-entry coordinator state to a persistent
-notification. Users who hit "custom element doesn't exist: parqet-companion-card"
+notification. Users who hit "custom element doesn't exist: parqet-deepmetrics-card"
 or similar loading issues can call this from Developer Tools → Services and
 screenshot the notification for support, without needing to enable debug
 logging or call the WebSocket API by hand.
