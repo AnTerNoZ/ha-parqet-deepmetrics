@@ -16,10 +16,10 @@ from homeassistant.components.sensor import (
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import ParqetAccountRuntime, ParqetConfigEntry
 from .const import (
@@ -29,9 +29,9 @@ from .const import (
     CONF_ENTRY_TYPE,
     CONF_EXCLUDED_HOLDINGS,
     CONF_EXTENDED_HOLDINGS,
-    DEFAULT_EXTENDED_HOLDING_METRICS,
     CONF_PORTFOLIO_META,
     CONF_SOURCE_ENTRY_IDS,
+    DEFAULT_EXTENDED_HOLDING_METRICS,
     DOMAIN,
     ENTRY_TYPE_COMBINED,
     SIGNAL_ACCOUNTS_UPDATED,
@@ -1145,6 +1145,9 @@ def _sync_holding_metric_sensors(
 
     prefix = f"{entry.entry_id}_{portfolio_id}_holding_"
     for entity_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
-        if entity_entry.domain == "sensor" and entity_entry.unique_id.startswith(prefix):
-            if entity_entry.unique_id not in wanted_unique_ids:
-                registry.async_remove(entity_entry.entity_id)
+        if (
+            entity_entry.domain == "sensor"
+            and entity_entry.unique_id.startswith(prefix)
+            and entity_entry.unique_id not in wanted_unique_ids
+        ):
+            registry.async_remove(entity_entry.entity_id)
