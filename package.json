@@ -1,0 +1,42 @@
+{
+  "name": "ha-parqet-companion",
+  "version": "0.5.1-beta.3",
+  "description": "Home Assistant integration for Parqet portfolio tracking",
+  "private": true,
+  "keywords": [
+    "home-assistant",
+    "parqet",
+    "portfolio",
+    "integration"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "rollup -c --watch",
+    "build": "rollup -c --environment BUILD:production",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-replace": "^6.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "rollup": "^5.2.1",
+    "rollup-plugin-serve": "^3.0.2",
+    "rollup-plugin-typescript2": "^0.37.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  }
+}

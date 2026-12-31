@@ -1,0 +1,197 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Parqet DeepMetrics einrichten",
+        "description": "Füge ein weiteres Parqet-Konto hinzu oder erstelle einen Combined-Eintrag für vorhandene Konten.",
+        "data": {
+          "entry_type": "Einrichtungsart"
+        }
+      },
+      "combined": {
+        "title": "Parqet Combined erstellen",
+        "description": "Wähle mindestens zwei Konten mit derselben Portfoliowährung. Der Combined-Eintrag besitzt die aggregierten Sensoren und wird nicht verfügbar, sobald eine ausgewählte Quelle fehlt.",
+        "data": {
+          "source_entry_ids": "Quellkonten"
+        }
+      },
+      "pick_implementation": {
+        "title": "Authentifizierungsmethode wählen",
+        "description": "Wähle eine Authentifizierungsmethode, um dich mit deinem Parqet-Konto zu verbinden."
+      },
+      "pick_portfolio": {
+        "title": "Portfolios auswählen",
+        "description": "Wähle die Portfolios, die verfolgt werden sollen. Jedes Portfolio erscheint als eigenes Gerät unter diesem Parqet-Konto.",
+        "data": {
+          "portfolio_ids": "Portfolios"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei Parqet anmelden",
+        "description": "Deine Parqet-Sitzung ist abgelaufen. Bitte melde dich erneut an, um weiterhin Portfoliodaten zu erhalten."
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur Parqet-API fehlgeschlagen.",
+      "at_least_two_sources": "Wähle mindestens zwei Parqet-Konten aus.",
+      "mixed_currency": "Alle ausgewählten Portfolios müssen dieselbe Währung verwenden.",
+      "invalid_auth": "Ungültige Authentifizierung.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieses Parqet-Konto ist bereits konfiguriert.",
+      "combined_not_available": "Parqet Combined benötigt mindestens zwei Konto-Einträge und kann nur einmal konfiguriert werden.",
+      "combined_reconfigure_via_options": "Nutze Konfigurieren beim Eintrag Parqet Combined, um die ausgewählten Quellkonten zu ändern.",
+      "cannot_connect": "Verbindung zur Parqet-API fehlgeschlagen.",
+      "no_portfolios": "Keine Portfolios in deinem Parqet-Konto gefunden. Lege mindestens ein Portfolio auf app.parqet.com an und versuche es erneut.",
+      "reauth_required": "Dein gespeichertes Parqet-Token ist nicht mehr gültig. Bitte nutze stattdessen die erneute Anmeldung.",
+      "reauth_successful": "Erneute Authentifizierung war erfolgreich.",
+      "reconfigure_successful": "Portfolios aktualisiert.",
+      "unknown": "Unerwarteter Fehler.",
+      "oauth_error": "Fehler beim Empfang des Zugriffstokens.",
+      "oauth_unauthorized": "Parqet hat die Anmeldung abgelehnt. Der Autorisierungscode wurde möglicherweise bereits verwendet — bitte versuche es erneut in einem einzelnen Browser-Tab.",
+      "oauth_failed": "Parqet hat die Anmeldung abgelehnt. Bitte versuche, die Integration erneut hinzuzufügen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Parqet Optionen",
+        "data": {
+          "interval": "Performance-Intervall",
+          "scan_interval": "Aktualisierungsintervall (Minuten)",
+          "snapshot_enabled": "Tägliche Snapshots aktivieren",
+          "snapshot_hour": "Snapshot-Stunde (0-23)",
+          "snapshot_minute": "Snapshot-Minute (0-59)",
+          "snapshot_weekdays_only": "Nur werktags (Mo-Fr) — Wochenenden werden übersprungen, Montag nutzt Freitags-Snapshot",
+          "excluded_holdings": "Positionen ausschließen",
+          "extended_holdings": "Positionen im Detail verfolgen"
+        },
+        "data_description": {
+          "excluded_holdings": "Fügt jedem betroffenen Portfolio Sensoren hinzu, die diese Positionen und alle Cash-Konten weglassen. Die übrigen Sensoren bleiben unverändert.",
+          "extended_holdings": "Erstellt opt-in Kennzahlen-Sensoren pro Position für die ausgewählten Holdings."
+        }
+      },
+      "combined": {
+        "title": "Quellen für Parqet Combined",
+        "description": "Wähle die Konto-Einträge für diesen Combined-Eintrag. Alle ausgewählten Portfolios müssen dieselbe Währung verwenden.",
+        "data": {
+          "source_entry_ids": "Quellkonten"
+        }
+      }
+    },
+    "error": {
+      "at_least_two_sources": "Wähle mindestens zwei Parqet-Konten aus.",
+      "mixed_currency": "Alle ausgewählten Portfolios müssen dieselbe Währung verwenden."
+    }
+  },
+  "issues": {
+    "portfolio_deleted": {
+      "title": "Portfolio \"{portfolio_name}\" auf Parqet entfernt",
+      "description": "Das Portfolio \"{portfolio_name}\", das durch \"{entry_title}\" verfolgt wurde, ist nicht mehr in deinem Parqet-Konto vorhanden. Es wurde aus dieser Integration entfernt, damit Aktualisierungen nicht mehr fehlschlagen. Falls das unbeabsichtigt war: Stelle das Portfolio bei Parqet wieder her und konfiguriere die Integration neu."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "activities": { "name": "Aktivitäten" }
+    },
+    "sensor": {
+      "total_value": { "name": "Gesamtwert" },
+      "xirr": { "name": "XIRR" },
+      "ttwror": { "name": "TTWROR" },
+      "unrealized_gain": { "name": "Unrealisierter Gewinn" },
+      "realized_gain": { "name": "Realisierter Gewinn" },
+      "dividends": { "name": "Dividenden" },
+      "fees": { "name": "Gebühren" },
+      "taxes": { "name": "Steuern" },
+      "valuation_start": { "name": "Bewertung zu Intervallbeginn" },
+      "unrealized_gain_net": { "name": "Unrealisierter Gewinn (netto)" },
+      "unrealized_return_gross": { "name": "Unrealisierte Rendite (brutto)" },
+      "unrealized_return_net": { "name": "Unrealisierte Rendite (netto)" },
+      "realized_gain_net": { "name": "Realisierter Gewinn (netto)" },
+      "realized_return_gross": { "name": "Realisierte Rendite (brutto)" },
+      "realized_return_net": { "name": "Realisierte Rendite (netto)" },
+      "dividends_net": { "name": "Dividenden (netto)" },
+      "dividends_taxes": { "name": "Dividendensteuern" },
+      "dividends_fees": { "name": "Dividendengebühren" },
+      "holdings_count": { "name": "Anzahl Positionen" },
+      "net_allocation": { "name": "Nettoallokation" },
+      "positive_allocation": { "name": "Positive Allokation" },
+      "negative_allocation": { "name": "Negative Allokation" },
+      "drawdown": { "name": "Drawdown" },
+      "total_value_without_excluded": { "name": "Gesamtwert (ohne ausgeschlossene Positionen)" },
+      "unrealized_gain_without_excluded": { "name": "Unrealisierter Gewinn (ohne ausgeschlossene Positionen)" },
+      "realized_gain_without_excluded": { "name": "Realisierter Gewinn (ohne ausgeschlossene Positionen)" },
+      "dividends_without_excluded": { "name": "Dividenden (ohne ausgeschlossene Positionen)" },
+      "unrealized_gain_net_without_excluded": { "name": "Unrealisierter Gewinn netto (ohne ausgeschlossene Positionen)" },
+      "realized_gain_net_without_excluded": { "name": "Realisierter Gewinn netto (ohne ausgeschlossene Positionen)" },
+      "fees_without_excluded": { "name": "Gebühren (ohne ausgeschlossene Positionen)" },
+      "taxes_without_excluded": { "name": "Steuern (ohne ausgeschlossene Positionen)" }
+    }
+  },
+  "selector": {
+    "entry_type": {
+      "options": {
+        "account": "Weiteres Parqet-Konto hinzufügen",
+        "combined": "Combined-Eintrag aus vorhandenen Konten erstellen"
+      }
+    },
+    "activity_type": {
+      "options": {
+        "buy": "Kauf",
+        "sell": "Verkauf",
+        "dividend": "Dividende",
+        "interest": "Zinsen",
+        "transfer_in": "Einbuchung",
+        "transfer_out": "Ausbuchung",
+        "fees_taxes": "Gebühren und Steuern",
+        "deposit": "Einzahlung",
+        "withdrawal": "Auszahlung"
+      }
+    }
+  },
+  "services": {
+    "dump_diagnostics": {
+      "name": "Diagnose erstellen",
+      "description": "Schreibt eine Parqet-Diagnose (Frontend-Registrierung, Lovelace-Ressourcen, Coordinator-Status) als persistente Benachrichtigung. Hilfreich beim Debuggen von Karten-Ladeproblemen."
+    },
+    "get_holdings": {
+      "name": "Positionen abrufen",
+      "description": "Gibt alle Positionen eines Portfolios mit Bestand und Performance zurück, Stand der letzten Aktualisierung. Sendet keine Anfrage an Parqet.",
+      "fields": {
+        "device_id": {
+          "name": "Portfolio",
+          "description": "Das Gerät des Portfolios."
+        }
+      }
+    },
+    "get_activities": {
+      "name": "Aktivitäten abrufen",
+      "description": "Gibt alle Aktivitäten eines Portfolios zurück. Sendet je 500 Aktivitäten eine Anfrage an Parqet, also nicht öfter als nötig ausführen.",
+      "fields": {
+        "device_id": {
+          "name": "Portfolio",
+          "description": "Das Gerät des Portfolios."
+        },
+        "activity_type": {
+          "name": "Aktivitätstypen",
+          "description": "Nur diese Typen zurückgeben. Leer lassen für alle."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_portfolio_device": {
+      "message": "Wähle das Gerät eines einzelnen Portfolios, dessen Parqet-Eintrag geladen ist."
+    },
+    "holdings_unavailable": {
+      "message": "Die letzte Parqet-Aktualisierung ist fehlgeschlagen, daher gibt es keine aktuellen Positionen."
+    },
+    "rate_limited": {
+      "message": "Das Anfragelimit von Parqet ist erreicht. Versuche es in {seconds} Sekunden erneut."
+    },
+    "activities_failed": {
+      "message": "Die Aktivitäten konnten nicht von Parqet abgerufen werden."
+    }
+  }
+}
