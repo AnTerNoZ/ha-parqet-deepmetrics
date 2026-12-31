@@ -263,7 +263,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.valuation.atIntervalStart",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="unrealized_gain_net",
@@ -273,7 +273,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.unrealizedGains.inInterval.gainNet",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="unrealized_return_gross",
@@ -284,7 +284,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         suggested_display_precision=2,
         value_path="performance.unrealizedGains.inInterval.returnGross",
         is_percentage=True,
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="unrealized_return_net",
@@ -295,7 +295,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         suggested_display_precision=2,
         value_path="performance.unrealizedGains.inInterval.returnNet",
         is_percentage=True,
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="realized_gain_net",
@@ -305,7 +305,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.realizedGains.inInterval.gainNet",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="realized_return_gross",
@@ -316,7 +316,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         suggested_display_precision=2,
         value_path="performance.realizedGains.inInterval.returnGross",
         is_percentage=True,
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="realized_return_net",
@@ -327,7 +327,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         suggested_display_precision=2,
         value_path="performance.realizedGains.inInterval.returnNet",
         is_percentage=True,
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="dividends_net",
@@ -337,7 +337,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.dividends.inInterval.gainNet",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="dividends_taxes",
@@ -347,7 +347,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.dividends.inInterval.taxes",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="dividends_fees",
@@ -357,7 +357,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="performance.dividends.inInterval.fees",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="holdings_count",
@@ -367,7 +367,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         suggested_display_precision=0,
         value_path="",
         custom_value_fn=lambda data: len(_active_holdings(data)),
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="net_allocation",
@@ -377,7 +377,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="netAllocations.net",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="positive_allocation",
@@ -387,7 +387,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="netAllocations.positive.total",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="negative_allocation",
@@ -397,7 +397,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=2,
         value_path="netAllocations.negative.total",
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
     ParqetSensorEntityDescription(
         key="drawdown",
@@ -410,7 +410,7 @@ DETAILED_SENSORS: list[ParqetSensorEntityDescription] = [
         value_path="",
         custom_value_fn=_drawdown_value,
         custom_attrs_fn=_drawdown_attrs,
-        entity_registry_enabled_default=False,
+        entity_registry_enabled_default=True,
     ),
 ]
 

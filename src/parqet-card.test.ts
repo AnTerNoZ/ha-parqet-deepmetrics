@@ -36,14 +36,14 @@ const BACKEND_COMBINED_RESPONSE = {
   holdings: [],
 };
 
-describe('ParqetCompanionCard combined routing', () => {
+describe('ParqetDeepMetricsCard combined routing', () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let Card: any;
 
   beforeEach(async () => {
     vi.resetModules();
     const mod = await import('./parqet-card');
-    Card = mod.ParqetCompanionCard;
+    Card = mod.ParqetDeepMetricsCard;
   });
 
   it('routes multi-account aggregation through the backend without inventing returns', async () => {
@@ -66,14 +66,14 @@ describe('ParqetCompanionCard combined routing', () => {
         device_combined: {
           id: 'device_combined',
           name: 'Parqet Combined',
-          identifiers: [['parqet', 'combined_accounts']],
+          identifiers: [['parqet_deepmetrics', 'combined_accounts']],
         },
       },
       entities: {
         'sensor.parqet_combined_total_value': {
           entity_id: 'sensor.parqet_combined_total_value',
           device_id: 'device_combined',
-          platform: 'parqet',
+          platform: 'parqet_deepmetrics',
           unique_id: 'combined_accounts_total_value',
         },
       },
@@ -113,7 +113,7 @@ describe('ParqetCompanionCard combined routing', () => {
 
     expect(sendMessagePromise).toHaveBeenCalledTimes(1);
     expect(sendMessagePromise).toHaveBeenCalledWith(expect.objectContaining({
-      type: 'parqet/get_performance',
+      type: 'parqet_deepmetrics/get_performance',
       entry_id: 'entry_combined',
       portfolio_id: 'combined_accounts',
     }));

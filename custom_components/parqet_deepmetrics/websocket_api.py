@@ -531,7 +531,7 @@ async def _async_get_performance(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/frontend_diagnostics",
+        vol.Required("type"): "parqet_deepmetrics/frontend_diagnostics",
     }
 )
 @websocket_api.async_response

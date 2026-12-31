@@ -1,5 +1,5 @@
 /**
- * Parqet Companion Card for Home Assistant
+ * Parqet DeepMetrics Card for Home Assistant
  * Reads portfolio data from HA sensor entities and WebSocket API.
  */
 
@@ -32,10 +32,10 @@ const VIEW_TRANSLATION_KEYS: Record<ViewType, TranslationKey> = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const w = window as any;
 w['customCards'] = w['customCards'] || [];
-if (!w['customCards'].some((c: { type: string }) => c.type === 'parqet-companion-card')) {
+if (!w['customCards'].some((c: { type: string }) => c.type === 'parqet-deepmetrics-card')) {
   w['customCards'].push({
-    type: 'parqet-companion-card',
-    name: 'Parqet Companion',
+    type: 'parqet-deepmetrics-card',
+    name: 'Parqet DeepMetrics',
     description: t('card.description'),
     preview: true,
     documentationURL: 'https://github.com/AnTerNoZ/ha-parqet-deepmetrics',
@@ -50,7 +50,7 @@ interface PerformanceResponse {
 
 // ─── Card element ─────────────────────────────────────────────────────────────
 
-export class ParqetCompanionCard extends LitElement {
+export class ParqetDeepMetricsCard extends LitElement {
   @property({ attribute: false }) hass!: Hass;
   @state() private _config!: ParqetCardConfig;
   @state() private _portfolios: DiscoveredPortfolio[] = [];
@@ -101,7 +101,7 @@ export class ParqetCompanionCard extends LitElement {
           name: 'device_id',
           selector: {
             device: {
-              integration: 'parqet',
+              integration: 'parqet_deepmetrics',
             },
           },
         },
@@ -554,4 +554,4 @@ export class ParqetCompanionCard extends LitElement {
   `;
 }
 
-registerElement('parqet-companion-card', ParqetCompanionCard);
+registerElement('parqet-deepmetrics-card', ParqetDeepMetricsCard);

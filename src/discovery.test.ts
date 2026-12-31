@@ -55,19 +55,19 @@ describe('discoverPortfolios', () => {
         }),
       },
       devices: {
-        'device_1': { id: 'device_1', name: 'Retirement', identifiers: [['parqet', 'portfolio_123']] },
+        'device_1': { id: 'device_1', name: 'Retirement', identifiers: [['parqet_deepmetrics', 'portfolio_123']] },
       },
       entities: {
         'sensor.retirement_total_value': {
           entity_id: 'sensor.retirement_total_value',
           device_id: 'device_1',
-          platform: 'parqet',
+          platform: 'parqet_deepmetrics',
           unique_id: 'portfolio_123_total_value',
         },
         'sensor.retirement_xirr': {
           entity_id: 'sensor.retirement_xirr',
           device_id: 'device_1',
-          platform: 'parqet',
+          platform: 'parqet_deepmetrics',
           unique_id: 'portfolio_123_xirr',
         },
       },
@@ -96,19 +96,19 @@ describe('discoverPortfolios', () => {
         }),
       },
       devices: {
-        'device_de': { id: 'device_de', name: 'Scalable', identifiers: [['parqet', 'portfolio_de']] },
+        'device_de': { id: 'device_de', name: 'Scalable', identifiers: [['parqet_deepmetrics', 'portfolio_de']] },
       },
       entities: {
         'sensor.scalable_gesamtwert': {
           entity_id: 'sensor.scalable_gesamtwert',
           device_id: 'device_de',
-          platform: 'parqet',
+          platform: 'parqet_deepmetrics',
           unique_id: 'portfolio_de_total_value',  // unique_id is always English
         },
         'sensor.scalable_xirr': {
           entity_id: 'sensor.scalable_xirr',
           device_id: 'device_de',
-          platform: 'parqet',
+          platform: 'parqet_deepmetrics',
           unique_id: 'portfolio_de_xirr',
         },
       },
@@ -132,12 +132,12 @@ describe('discoverPortfolios', () => {
         'sensor.crypto_total_value': makeState({ entity_id: 'sensor.crypto_total_value', attributes: { entry_id: 'entry_c' } }),
       },
       devices: {
-        'device_r': { id: 'device_r', name: 'Retirement', identifiers: [['parqet', 'p1']] },
-        'device_c': { id: 'device_c', name: 'Crypto', identifiers: [['parqet', 'p2']] },
+        'device_r': { id: 'device_r', name: 'Retirement', identifiers: [['parqet_deepmetrics', 'p1']] },
+        'device_c': { id: 'device_c', name: 'Crypto', identifiers: [['parqet_deepmetrics', 'p2']] },
       },
       entities: {
-        'sensor.retirement_total_value': { entity_id: 'sensor.retirement_total_value', device_id: 'device_r', platform: 'parqet', unique_id: 'p1_total_value' },
-        'sensor.crypto_total_value': { entity_id: 'sensor.crypto_total_value', device_id: 'device_c', platform: 'parqet', unique_id: 'p2_total_value' },
+        'sensor.retirement_total_value': { entity_id: 'sensor.retirement_total_value', device_id: 'device_r', platform: 'parqet_deepmetrics', unique_id: 'p1_total_value' },
+        'sensor.crypto_total_value': { entity_id: 'sensor.crypto_total_value', device_id: 'device_c', platform: 'parqet_deepmetrics', unique_id: 'p2_total_value' },
       },
       connection: { sendMessagePromise: async () => ({}) },
     };
@@ -161,14 +161,14 @@ describe('discoverPortfolios', () => {
         }),
       },
       devices: {
-        'device_s': { id: 'device_s', name: 'Scalable', identifiers: [['parqet', 'p_s']] },
-        'device_t': { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet', 'p_t']] },
-        'device_combined': { id: 'device_combined', name: 'Parqet Combined', identifiers: [['parqet', 'combined_accounts']] },
+        'device_s': { id: 'device_s', name: 'Scalable', identifiers: [['parqet_deepmetrics', 'p_s']] },
+        'device_t': { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet_deepmetrics', 'p_t']] },
+        'device_combined': { id: 'device_combined', name: 'Parqet Combined', identifiers: [['parqet_deepmetrics', 'combined_accounts']] },
       },
       entities: {
-        'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet', unique_id: 'p_s_total_value' },
-        'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet', unique_id: 'p_t_total_value' },
-        'sensor.parqet_combined_total_value': { entity_id: 'sensor.parqet_combined_total_value', device_id: 'device_combined', platform: 'parqet', unique_id: 'combined_accounts_total_value' },
+        'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet_deepmetrics', unique_id: 'p_s_total_value' },
+        'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet_deepmetrics', unique_id: 'p_t_total_value' },
+        'sensor.parqet_combined_total_value': { entity_id: 'sensor.parqet_combined_total_value', device_id: 'device_combined', platform: 'parqet_deepmetrics', unique_id: 'combined_accounts_total_value' },
       },
       connection: { sendMessagePromise: async () => ({}) },
     };
@@ -188,12 +188,12 @@ describe('discoverPortfolios', () => {
         'sensor.trade_total_value': makeState({ entity_id: 'sensor.trade_total_value', attributes: { entry_id: 'entry_t' } }),
       },
       devices: {
-        'device_s': { id: 'device_s', name: 'Scalable', identifiers: [['parqet', 'p_s']] },
-        'device_t': { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet', 'p_t']] },
+        'device_s': { id: 'device_s', name: 'Scalable', identifiers: [['parqet_deepmetrics', 'p_s']] },
+        'device_t': { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet_deepmetrics', 'p_t']] },
       },
       entities: {
-        'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet', unique_id: 'p_s_total_value' },
-        'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet', unique_id: 'p_t_total_value' },
+        'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet_deepmetrics', unique_id: 'p_s_total_value' },
+        'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet_deepmetrics', unique_id: 'p_t_total_value' },
       },
       connection: { sendMessagePromise: async () => ({}) },
     };
@@ -206,7 +206,7 @@ describe('discoverPortfolios', () => {
   describe('account total device', () => {
     const entity = (device: string, uid: string, entry: string) => ({
       state: makeState({ entity_id: `sensor.${device}`, attributes: { entry_id: entry } }),
-      entry: { entity_id: `sensor.${device}`, device_id: device, platform: 'parqet', unique_id: `${uid}_total_value` },
+      entry: { entity_id: `sensor.${device}`, device_id: device, platform: 'parqet_deepmetrics', unique_id: `${uid}_total_value` },
     });
     const all = [
       entity('a', 'pa', 'entry_1'),
@@ -220,7 +220,7 @@ describe('discoverPortfolios', () => {
       devices: Object.fromEntries(all.map((e) => [e.entry.device_id, {
         id: e.entry.device_id,
         name: e.entry.device_id,
-        identifiers: [['parqet', e.entry.unique_id.replace('_total_value', '')] as [string, string]],
+        identifiers: [['parqet_deepmetrics', e.entry.unique_id.replace('_total_value', '')] as [string, string]],
       }])),
       connection: { sendMessagePromise: async () => ({}) },
     };

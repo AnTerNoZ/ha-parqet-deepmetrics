@@ -1,5 +1,5 @@
 {
-  "name": "ha-parqet-companion",
+  "name": "ha-parqet-deepmetrics",
   "version": "0.5.1-beta.3",
   "description": "Home Assistant integration for Parqet portfolio tracking",
   "private": true,

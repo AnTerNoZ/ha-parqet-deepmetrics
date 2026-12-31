@@ -105,12 +105,12 @@ function makeDiscoveryHass(): Hass {
       },
     },
     devices: {
-      device_s: { id: 'device_s', name: 'Scalable', identifiers: [['parqet', 'p_s']] },
-      device_t: { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet', 'p_t']] },
+      device_s: { id: 'device_s', name: 'Scalable', identifiers: [['parqet_deepmetrics', 'p_s']] },
+      device_t: { id: 'device_t', name: 'Trade Republic', identifiers: [['parqet_deepmetrics', 'p_t']] },
     },
     entities: {
-      'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet', unique_id: 'p_s_total_value' },
-      'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet', unique_id: 'p_t_total_value' },
+      'sensor.scalable_total_value': { entity_id: 'sensor.scalable_total_value', device_id: 'device_s', platform: 'parqet_deepmetrics', unique_id: 'p_s_total_value' },
+      'sensor.trade_total_value': { entity_id: 'sensor.trade_total_value', device_id: 'device_t', platform: 'parqet_deepmetrics', unique_id: 'p_t_total_value' },
     },
     connection: {
       sendMessagePromise: vi.fn().mockResolvedValue(NO_SNAPSHOT_RESPONSE),
@@ -128,7 +128,7 @@ describe('ParqetSnapshotCard', () => {
     SnapshotCard = mod.ParqetSnapshotCard;
   });
 
-  it('fetches snapshot data via parqet/get_snapshot on load', async () => {
+  it('fetches snapshot data via parqet_deepmetrics/get_snapshot on load', async () => {
     const hass = makeHass();
     const card = new SnapshotCard();
     card.hass = hass;
@@ -138,7 +138,7 @@ describe('ParqetSnapshotCard', () => {
 
     expect(hass.connection.sendMessagePromise).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'parqet/get_snapshot',
+        type: 'parqet_deepmetrics/get_snapshot',
         entry_id: 'entry1',
       }),
     );
@@ -164,7 +164,7 @@ describe('ParqetSnapshotCard', () => {
     card.setConfig({ type: 'custom:parqet-snapshot-card', device_id: 'total' });
     card.hass = {
       states: {},
-      devices: { total: { id: 'total', name: 'Parqet Account', identifiers: [['parqet', 'account_total_e1']] } },
+      devices: { total: { id: 'total', name: 'Parqet Account', identifiers: [['parqet_deepmetrics', 'account_total_e1']] } },
       connection: { sendMessagePromise },
     } as unknown as Hass;
     card.connectedCallback();

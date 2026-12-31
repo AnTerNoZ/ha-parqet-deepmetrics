@@ -4,7 +4,7 @@ import { ParqetPerformanceView } from './views/performance-view';
 import { ParqetHoldingsView } from './views/holdings-view';
 import { ParqetSnapshotCard } from './parqet-snapshot-card';
 import { ParqetActivitiesView } from './views/activities-view';
-import { ParqetCompanionCard } from './parqet-card';
+import { ParqetDeepMetricsCard } from './parqet-card';
 import { fmtDate } from './utils';
 import { ParqetDonutChart } from './components/donut-chart';
 import { ParqetIntervalSelector } from './components/interval-selector';
@@ -67,7 +67,7 @@ const holding: Holding = {
 };
 
 const config: ParqetCardConfig = {
-  type: 'custom:parqet-companion-card',
+  type: 'custom:parqet-deepmetrics-card',
   show_interval_selector: false,
   show_performance_chart: false,
   show_allocation_chart: false,
@@ -112,9 +112,9 @@ describe('German dashboard rendering', () => {
   });
 
   it('labels the main portfolio selector in German', async () => {
-    const card = new ParqetCompanionCard();
+    const card = new ParqetDeepMetricsCard();
     card.hass = hass;
-    card.setConfig({ type: 'custom:parqet-companion-card' });
+    card.setConfig({ type: 'custom:parqet-deepmetrics-card' });
     Object.assign(card, {
       _discoveryRan: true,
       _lastEntities: hass.entities,
@@ -214,7 +214,7 @@ describe('German dashboard rendering', () => {
       states: {},
       connection: {
         sendMessagePromise: vi.fn().mockImplementation(
-          (message: Record<string, unknown>) => message.type === 'parqet/get_holdings'
+          (message: Record<string, unknown>) => message.type === 'parqet_deepmetrics/get_holdings'
             ? Promise.resolve({ holdings: [] })
             : Promise.resolve({
               activities: [{

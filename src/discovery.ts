@@ -52,14 +52,14 @@ export function discoverPortfolios(
 
 function isCombinedDevice(device?: HassDeviceRegistryEntry): boolean {
   return !!device?.identifiers?.some(
-    ([domain, value]) => domain === 'parqet' && value === 'combined_accounts',
+    ([domain, value]) => domain === 'parqet_deepmetrics' && value === 'combined_accounts',
   );
 }
 
 /** Return the account entry a "Parqet Account" total device belongs to. */
 export function accountTotalEntryId(device?: HassDeviceRegistryEntry): string | null {
   for (const [domain, value] of device?.identifiers ?? []) {
-    if (domain === 'parqet' && value?.startsWith(ACCOUNT_TOTAL_PREFIX)) {
+    if (domain === 'parqet_deepmetrics' && value?.startsWith(ACCOUNT_TOTAL_PREFIX)) {
       return value.slice(ACCOUNT_TOTAL_PREFIX.length);
     }
   }
@@ -89,7 +89,7 @@ function _discoverViaRegistry(hass: Hass, deviceId?: string): DiscoveredPortfoli
   const deviceGroups = new Map<string, Array<{ entity_id: string; unique_id?: string }>>();
 
   for (const entry of Object.values(hass.entities!)) {
-    if (entry.platform !== 'parqet') continue;
+    if (entry.platform !== 'parqet_deepmetrics') continue;
     if (!entry.device_id) continue;
     if (deviceId && entry.device_id !== deviceId) continue;
 
@@ -115,7 +115,7 @@ function _discoverViaRegistry(hass: Hass, deviceId?: string): DiscoveredPortfoli
     // registry isn't available or the identifiers are atypical.
     let portfolioId: string | null = null;
     for (const [domain, value] of device?.identifiers ?? []) {
-      if (domain === 'parqet' && value) {
+      if (domain === 'parqet_deepmetrics' && value) {
         portfolioId = value;
         break;
       }

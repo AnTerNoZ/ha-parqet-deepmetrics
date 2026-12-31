@@ -9,7 +9,7 @@ async function mainAmount(activity: Partial<Activity>): Promise<string | undefin
     states: {},
     connection: {
       sendMessagePromise: vi.fn().mockImplementation((msg: { type: string }) =>
-        Promise.resolve(msg.type === 'parqet/get_holdings'
+        Promise.resolve(msg.type === 'parqet_deepmetrics/get_holdings'
           ? { holdings: [] }
           : {
             activities: [{ currency: 'EUR', datetime: '2026-01-10T00:00:00Z', ...activity }],

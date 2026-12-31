@@ -78,7 +78,7 @@ export class ParqetActivitiesView extends LitElement {
       const results = await Promise.all(
         getPortfolioRoutes(this.portfolio).map((r) =>
           this.hass.connection.sendMessagePromise({
-            type: 'parqet/get_holdings',
+            type: 'parqet_deepmetrics/get_holdings',
             entry_id: r.entryId,
             portfolio_id: r.portfolioId,
           }) as Promise<{ holdings: Holding[] }>,
@@ -109,7 +109,7 @@ export class ParqetActivitiesView extends LitElement {
       const results = await Promise.all(
         routes.map((route) => {
           const params: Record<string, unknown> = {
-            type: 'parqet/get_activities',
+            type: 'parqet_deepmetrics/get_activities',
             entry_id: route.entryId,
             portfolio_id: route.portfolioId,
             limit,

@@ -76,7 +76,7 @@ interface PortfolioRoute {
 }
 
 /**
- * Build a WS message for parqet/get_performance.
+ * Build a WS message for parqet_deepmetrics/get_performance.
  *
  * - Single portfolio: { entry_id, portfolio_id }
  * - Aggregated under one account: { entry_id, portfolio_ids: [...] }
@@ -87,7 +87,7 @@ export function buildPerformanceMsg(
   interval: string,
 ): Record<string, unknown> {
   const msg: Record<string, unknown> = {
-    type: 'parqet/get_performance',
+    type: 'parqet_deepmetrics/get_performance',
     interval,
   };
   if (portfolio._portfolios && portfolio._portfolios.length > 0) {

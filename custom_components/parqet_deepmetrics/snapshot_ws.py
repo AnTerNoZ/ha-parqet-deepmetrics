@@ -187,7 +187,7 @@ async def _async_take_snapshot(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/take_snapshot",
+        vol.Required("type"): "parqet_deepmetrics/take_snapshot",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
     }
@@ -220,7 +220,7 @@ async def _async_purge_snapshots(
 @websocket_api.require_admin
 @websocket_api.websocket_command(
     {
-        vol.Required("type"): "parqet/purge_snapshots",
+        vol.Required("type"): "parqet_deepmetrics/purge_snapshots",
         vol.Required("entry_id"): str,
         vol.Optional("portfolio_id"): str,
     }

@@ -1,4 +1,4 @@
-export const DOMAIN = 'parqet';
+export const DOMAIN = 'parqet_deepmetrics';
 
 /** Prefix of the per-account total device; must match const.py. */
 export const ACCOUNT_TOTAL_PREFIX = 'account_total_';
