@@ -56,7 +56,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Parqet Optionen",
+        "title": "Parqet DeepMetrics Optionen",
         "data": {
           "interval": "Performance-Intervall",
           "scan_interval": "Aktualisierungsintervall (Minuten)",
@@ -65,11 +65,13 @@
           "snapshot_minute": "Snapshot-Minute (0-59)",
           "snapshot_weekdays_only": "Nur werktags (Mo-Fr) — Wochenenden werden übersprungen, Montag nutzt Freitags-Snapshot",
           "excluded_holdings": "Positionen ausschließen",
-          "extended_holdings": "Positionen im Detail verfolgen"
+          "extended_holdings": "Positionen im Detail verfolgen",
+          "track_all_holdings": "Alle Positionen im Detail verfolgen"
         },
         "data_description": {
           "excluded_holdings": "Fügt jedem betroffenen Portfolio Sensoren hinzu, die diese Positionen und alle Cash-Konten weglassen. Die übrigen Sensoren bleiben unverändert.",
-          "extended_holdings": "Erstellt opt-in Kennzahlen-Sensoren pro Position für die ausgewählten Holdings."
+          "extended_holdings": "Wird nur verwendet, wenn „Alle Positionen im Detail verfolgen“ deaktiviert ist.",
+          "track_all_holdings": "Erstellt die Kennzahlen-Sensoren automatisch für alle aktiven Positionen (ohne verkaufte). Wenn deaktiviert, gelten nur die unten ausgewählten Holdings."
         }
       },
       "combined": {
@@ -93,40 +95,104 @@
   },
   "entity": {
     "calendar": {
-      "activities": { "name": "Aktivitäten" }
+      "activities": {
+        "name": "Aktivitäten"
+      }
     },
     "sensor": {
-      "total_value": { "name": "Gesamtwert" },
-      "xirr": { "name": "XIRR" },
-      "ttwror": { "name": "TTWROR" },
-      "unrealized_gain": { "name": "Unrealisierter Gewinn" },
-      "realized_gain": { "name": "Realisierter Gewinn" },
-      "dividends": { "name": "Dividenden" },
-      "fees": { "name": "Gebühren" },
-      "taxes": { "name": "Steuern" },
-      "valuation_start": { "name": "Bewertung zu Intervallbeginn" },
-      "unrealized_gain_net": { "name": "Unrealisierter Gewinn (netto)" },
-      "unrealized_return_gross": { "name": "Unrealisierte Rendite (brutto)" },
-      "unrealized_return_net": { "name": "Unrealisierte Rendite (netto)" },
-      "realized_gain_net": { "name": "Realisierter Gewinn (netto)" },
-      "realized_return_gross": { "name": "Realisierte Rendite (brutto)" },
-      "realized_return_net": { "name": "Realisierte Rendite (netto)" },
-      "dividends_net": { "name": "Dividenden (netto)" },
-      "dividends_taxes": { "name": "Dividendensteuern" },
-      "dividends_fees": { "name": "Dividendengebühren" },
-      "holdings_count": { "name": "Anzahl Positionen" },
-      "net_allocation": { "name": "Nettoallokation" },
-      "positive_allocation": { "name": "Positive Allokation" },
-      "negative_allocation": { "name": "Negative Allokation" },
-      "drawdown": { "name": "Drawdown" },
-      "total_value_without_excluded": { "name": "Gesamtwert (ohne ausgeschlossene Positionen)" },
-      "unrealized_gain_without_excluded": { "name": "Unrealisierter Gewinn (ohne ausgeschlossene Positionen)" },
-      "realized_gain_without_excluded": { "name": "Realisierter Gewinn (ohne ausgeschlossene Positionen)" },
-      "dividends_without_excluded": { "name": "Dividenden (ohne ausgeschlossene Positionen)" },
-      "unrealized_gain_net_without_excluded": { "name": "Unrealisierter Gewinn netto (ohne ausgeschlossene Positionen)" },
-      "realized_gain_net_without_excluded": { "name": "Realisierter Gewinn netto (ohne ausgeschlossene Positionen)" },
-      "fees_without_excluded": { "name": "Gebühren (ohne ausgeschlossene Positionen)" },
-      "taxes_without_excluded": { "name": "Steuern (ohne ausgeschlossene Positionen)" }
+      "total_value": {
+        "name": "Gesamtwert"
+      },
+      "xirr": {
+        "name": "XIRR"
+      },
+      "ttwror": {
+        "name": "TTWROR"
+      },
+      "unrealized_gain": {
+        "name": "Unrealisierter Gewinn"
+      },
+      "realized_gain": {
+        "name": "Realisierter Gewinn"
+      },
+      "dividends": {
+        "name": "Dividenden"
+      },
+      "fees": {
+        "name": "Gebühren"
+      },
+      "taxes": {
+        "name": "Steuern"
+      },
+      "valuation_start": {
+        "name": "Bewertung zu Intervallbeginn"
+      },
+      "unrealized_gain_net": {
+        "name": "Unrealisierter Gewinn (netto)"
+      },
+      "unrealized_return_gross": {
+        "name": "Unrealisierte Rendite (brutto)"
+      },
+      "unrealized_return_net": {
+        "name": "Unrealisierte Rendite (netto)"
+      },
+      "realized_gain_net": {
+        "name": "Realisierter Gewinn (netto)"
+      },
+      "realized_return_gross": {
+        "name": "Realisierte Rendite (brutto)"
+      },
+      "realized_return_net": {
+        "name": "Realisierte Rendite (netto)"
+      },
+      "dividends_net": {
+        "name": "Dividenden (netto)"
+      },
+      "dividends_taxes": {
+        "name": "Dividendensteuern"
+      },
+      "dividends_fees": {
+        "name": "Dividendengebühren"
+      },
+      "holdings_count": {
+        "name": "Anzahl Positionen"
+      },
+      "net_allocation": {
+        "name": "Nettoallokation"
+      },
+      "positive_allocation": {
+        "name": "Positive Allokation"
+      },
+      "negative_allocation": {
+        "name": "Negative Allokation"
+      },
+      "drawdown": {
+        "name": "Drawdown"
+      },
+      "total_value_without_excluded": {
+        "name": "Gesamtwert (ohne ausgeschlossene Positionen)"
+      },
+      "unrealized_gain_without_excluded": {
+        "name": "Unrealisierter Gewinn (ohne ausgeschlossene Positionen)"
+      },
+      "realized_gain_without_excluded": {
+        "name": "Realisierter Gewinn (ohne ausgeschlossene Positionen)"
+      },
+      "dividends_without_excluded": {
+        "name": "Dividenden (ohne ausgeschlossene Positionen)"
+      },
+      "unrealized_gain_net_without_excluded": {
+        "name": "Unrealisierter Gewinn netto (ohne ausgeschlossene Positionen)"
+      },
+      "realized_gain_net_without_excluded": {
+        "name": "Realisierter Gewinn netto (ohne ausgeschlossene Positionen)"
+      },
+      "fees_without_excluded": {
+        "name": "Gebühren (ohne ausgeschlossene Positionen)"
+      },
+      "taxes_without_excluded": {
+        "name": "Steuern (ohne ausgeschlossene Positionen)"
+      }
     }
   },
   "selector": {

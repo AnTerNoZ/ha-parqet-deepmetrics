@@ -66,7 +66,10 @@ DEFAULT_SNAPSHOT_MINUTE = 0
 DEFAULT_SNAPSHOT_WEEKDAYS_ONLY = True
 SNAPSHOT_RETENTION_DAYS = 7
 
-# Saved as {portfolio ID: [holding IDs]} for opt-in per-holding sensors.
+# Per-holding metric sensors: enabled for all holdings by default.
+CONF_TRACK_ALL_HOLDINGS = "track_all_holdings"
+DEFAULT_TRACK_ALL_HOLDINGS = True
+# Saved as {portfolio ID: [holding IDs]} when track_all_holdings is False.
 CONF_EXTENDED_HOLDINGS = "extended_holdings"
 CONF_EXTENDED_HOLDING_METRICS = "extended_holding_metrics"
 DEFAULT_EXTENDED_HOLDING_METRICS = [

@@ -56,7 +56,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Parqet Options",
+        "title": "Parqet DeepMetrics Options",
         "data": {
           "interval": "Performance interval",
           "scan_interval": "Update frequency (minutes)",
@@ -65,11 +65,13 @@
           "snapshot_minute": "Snapshot minute (0-59)",
           "snapshot_weekdays_only": "Weekdays only (Mo-Fr) — skips weekends, Monday uses Friday's snapshot",
           "excluded_holdings": "Holdings to exclude",
-          "extended_holdings": "Holdings to track in detail"
+          "extended_holdings": "Holdings to track in detail",
+          "track_all_holdings": "Track all holdings in detail"
         },
         "data_description": {
           "excluded_holdings": "Adds sensors to each affected portfolio that leave out these holdings and all cash accounts. The other sensors stay as they are.",
-          "extended_holdings": "Creates opt-in per-holding metric sensors for the selected holdings."
+          "extended_holdings": "Only used when 'Track all holdings in detail' is disabled.",
+          "track_all_holdings": "Automatically creates per-holding metric sensors for all active (unsold) holdings. When disabled, only the holdings selected below are tracked."
         }
       },
       "combined": {
@@ -93,40 +95,104 @@
   },
   "entity": {
     "calendar": {
-      "activities": { "name": "Activities" }
+      "activities": {
+        "name": "Activities"
+      }
     },
     "sensor": {
-      "total_value": { "name": "Total value" },
-      "xirr": { "name": "XIRR" },
-      "ttwror": { "name": "TTWROR" },
-      "unrealized_gain": { "name": "Unrealized gain" },
-      "realized_gain": { "name": "Realized gain" },
-      "dividends": { "name": "Dividends" },
-      "fees": { "name": "Fees" },
-      "taxes": { "name": "Taxes" },
-      "valuation_start": { "name": "Valuation at interval start" },
-      "unrealized_gain_net": { "name": "Unrealized gain (net)" },
-      "unrealized_return_gross": { "name": "Unrealized return (gross)" },
-      "unrealized_return_net": { "name": "Unrealized return (net)" },
-      "realized_gain_net": { "name": "Realized gain (net)" },
-      "realized_return_gross": { "name": "Realized return (gross)" },
-      "realized_return_net": { "name": "Realized return (net)" },
-      "dividends_net": { "name": "Dividends (net)" },
-      "dividends_taxes": { "name": "Dividend taxes" },
-      "dividends_fees": { "name": "Dividend fees" },
-      "holdings_count": { "name": "Holdings count" },
-      "net_allocation": { "name": "Net allocation" },
-      "positive_allocation": { "name": "Positive allocation" },
-      "negative_allocation": { "name": "Negative allocation" },
-      "drawdown": { "name": "Drawdown" },
-      "total_value_without_excluded": { "name": "Total value (without excluded holdings)" },
-      "unrealized_gain_without_excluded": { "name": "Unrealized gain (without excluded holdings)" },
-      "realized_gain_without_excluded": { "name": "Realized gain (without excluded holdings)" },
-      "dividends_without_excluded": { "name": "Dividends (without excluded holdings)" },
-      "unrealized_gain_net_without_excluded": { "name": "Unrealized gain net (without excluded holdings)" },
-      "realized_gain_net_without_excluded": { "name": "Realized gain net (without excluded holdings)" },
-      "fees_without_excluded": { "name": "Fees (without excluded holdings)" },
-      "taxes_without_excluded": { "name": "Taxes (without excluded holdings)" }
+      "total_value": {
+        "name": "Total value"
+      },
+      "xirr": {
+        "name": "XIRR"
+      },
+      "ttwror": {
+        "name": "TTWROR"
+      },
+      "unrealized_gain": {
+        "name": "Unrealized gain"
+      },
+      "realized_gain": {
+        "name": "Realized gain"
+      },
+      "dividends": {
+        "name": "Dividends"
+      },
+      "fees": {
+        "name": "Fees"
+      },
+      "taxes": {
+        "name": "Taxes"
+      },
+      "valuation_start": {
+        "name": "Valuation at interval start"
+      },
+      "unrealized_gain_net": {
+        "name": "Unrealized gain (net)"
+      },
+      "unrealized_return_gross": {
+        "name": "Unrealized return (gross)"
+      },
+      "unrealized_return_net": {
+        "name": "Unrealized return (net)"
+      },
+      "realized_gain_net": {
+        "name": "Realized gain (net)"
+      },
+      "realized_return_gross": {
+        "name": "Realized return (gross)"
+      },
+      "realized_return_net": {
+        "name": "Realized return (net)"
+      },
+      "dividends_net": {
+        "name": "Dividends (net)"
+      },
+      "dividends_taxes": {
+        "name": "Dividend taxes"
+      },
+      "dividends_fees": {
+        "name": "Dividend fees"
+      },
+      "holdings_count": {
+        "name": "Holdings count"
+      },
+      "net_allocation": {
+        "name": "Net allocation"
+      },
+      "positive_allocation": {
+        "name": "Positive allocation"
+      },
+      "negative_allocation": {
+        "name": "Negative allocation"
+      },
+      "drawdown": {
+        "name": "Drawdown"
+      },
+      "total_value_without_excluded": {
+        "name": "Total value (without excluded holdings)"
+      },
+      "unrealized_gain_without_excluded": {
+        "name": "Unrealized gain (without excluded holdings)"
+      },
+      "realized_gain_without_excluded": {
+        "name": "Realized gain (without excluded holdings)"
+      },
+      "dividends_without_excluded": {
+        "name": "Dividends (without excluded holdings)"
+      },
+      "unrealized_gain_net_without_excluded": {
+        "name": "Unrealized gain net (without excluded holdings)"
+      },
+      "realized_gain_net_without_excluded": {
+        "name": "Realized gain net (without excluded holdings)"
+      },
+      "fees_without_excluded": {
+        "name": "Fees (without excluded holdings)"
+      },
+      "taxes_without_excluded": {
+        "name": "Taxes (without excluded holdings)"
+      }
     }
   },
   "selector": {

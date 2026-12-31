@@ -52,12 +52,14 @@ from .const import (
     CONF_SNAPSHOT_MINUTE,
     CONF_SNAPSHOT_WEEKDAYS_ONLY,
     CONF_SOURCE_ENTRY_IDS,
+    CONF_TRACK_ALL_HOLDINGS,
     CONF_USER_ID,
     DEFAULT_INTERVAL,
     DEFAULT_SCAN_INTERVAL_MIN,
     DEFAULT_SNAPSHOT_HOUR,
     DEFAULT_SNAPSHOT_MINUTE,
     DEFAULT_SNAPSHOT_WEEKDAYS_ONLY,
+    DEFAULT_TRACK_ALL_HOLDINGS,
     DOMAIN,
     ENTRY_TYPE_ACCOUNT,
     ENTRY_TYPE_COMBINED,
@@ -693,6 +695,9 @@ class ParqetOptionsFlowHandler(OptionsFlowWithReload):
         current_snapshot_weekdays_only = self.config_entry.options.get(
             CONF_SNAPSHOT_WEEKDAYS_ONLY, DEFAULT_SNAPSHOT_WEEKDAYS_ONLY
         )
+        current_track_all = self.config_entry.options.get(
+            CONF_TRACK_ALL_HOLDINGS, DEFAULT_TRACK_ALL_HOLDINGS
+        )
 
         interval_options = {v: v.upper() for v in INTERVALS}
 
@@ -718,6 +723,9 @@ class ParqetOptionsFlowHandler(OptionsFlowWithReload):
                     vol.Optional(
                         CONF_SNAPSHOT_WEEKDAYS_ONLY,
                         default=current_snapshot_weekdays_only,
+                    ): bool,
+                    vol.Optional(
+                        CONF_TRACK_ALL_HOLDINGS, default=current_track_all
                     ): bool,
                     **exclusion_field,
                 }

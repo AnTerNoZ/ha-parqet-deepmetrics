@@ -31,7 +31,9 @@ from .const import (
     CONF_EXTENDED_HOLDINGS,
     CONF_PORTFOLIO_META,
     CONF_SOURCE_ENTRY_IDS,
+    CONF_TRACK_ALL_HOLDINGS,
     DEFAULT_EXTENDED_HOLDING_METRICS,
+    DEFAULT_TRACK_ALL_HOLDINGS,
     DOMAIN,
     ENTRY_TYPE_COMBINED,
     SIGNAL_ACCOUNTS_UPDATED,
@@ -607,7 +609,23 @@ async def async_setup_entry(
             )
         else:
             _remove_exclusion_sensors(hass, portfolio_id)
-        extended_ids = entry.options.get(CONF_EXTENDED_HOLDINGS, {}).get(portfolio_id, [])
+        track_all = entry.options.get(
+            CONF_TRACK_ALL_HOLDINGS, DEFAULT_TRACK_ALL_HOLDINGS
+        )
+        if track_all:
+            holdings = (coordinator.data or {}).get("holdings") or []
+            extended_ids = [
+                str(h["id"])
+                for h in holdings
+                if h.get("id") is not None
+                and not (h.get("position") or {}).get("isSold", False)
+            ]
+            prune_missing = bool(holdings)
+        else:
+            extended_ids = entry.options.get(CONF_EXTENDED_HOLDINGS, {}).get(
+                portfolio_id, []
+            )
+            prune_missing = True
         _sync_holding_metric_sensors(
             hass,
             entry,
@@ -617,6 +635,7 @@ async def async_setup_entry(
             extended_ids,
             DEFAULT_EXTENDED_HOLDING_METRICS,
             entities,
+            prune_missing=prune_missing,
         )
 
     if runtime.total_sources:
@@ -1071,7 +1090,7 @@ class ParqetHoldingMetricSensor(CoordinatorEntity, SensorEntity):
         self._attr_native_unit_of_measurement = currency
         self._attr_unique_id = f"{entry.entry_id}_{portfolio_id}_holding_{holding_id}_{metric}"
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, f"{entry.entry_id}_{portfolio_id}")},
+            identifiers={(DOMAIN, portfolio_id)},
             name=portfolio_name,
         )
 
@@ -1114,6 +1133,8 @@ def _sync_holding_metric_sensors(
     selected_ids: list[str],
     metrics: list[str],
     entities: list[SensorEntity],
+    *,
+    prune_missing: bool = True,
 ) -> None:
     registry = er.async_get(hass)
     wanted_unique_ids: set[str] = set()
@@ -1143,6 +1164,8 @@ def _sync_holding_metric_sensors(
                 )
             )
 
+    if not prune_missing:
+        return
     prefix = f"{entry.entry_id}_{portfolio_id}_holding_"
     for entity_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
         if (
