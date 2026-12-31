@@ -1,14 +1,14 @@
-[![GitHub Release](https://img.shields.io/github/v/release/cubinet-code/ha-parqet-companion?style=flat-square)](https://github.com/cubinet-code/ha-parqet-companion/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/AnTerNoZ/ha-parqet-deepmetrics?style=flat-square)](https://github.com/AnTerNoZ/ha-parqet-deepmetrics/releases)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.8%2B-blue.svg?style=flat-square)](https://www.home-assistant.io/)
-[![License: MIT](https://img.shields.io/github/license/cubinet-code/ha-parqet-companion?style=flat-square)](https://github.com/cubinet-code/ha-parqet-companion/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/cubinet-code/ha-parqet-companion/validate.yml?style=flat-square&label=CI)](https://github.com/cubinet-code/ha-parqet-companion/actions)
+[![License: MIT](https://img.shields.io/github/license/AnTerNoZ/ha-parqet-deepmetrics?style=flat-square)](https://github.com/AnTerNoZ/ha-parqet-deepmetrics/blob/main/LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/AnTerNoZ/ha-parqet-deepmetrics/validate.yml?style=flat-square&label=CI)](https://github.com/AnTerNoZ/ha-parqet-deepmetrics/actions)
 
-# <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/brand/logo.png" alt="Parqet Companion" width="48" valign="middle"> Parqet Companion for Home Assistant
+# <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/brand/logo.png" alt="Parqet DeepMetrics" width="48" valign="middle"> Parqet DeepMetrics for Home Assistant
 
 A Home Assistant integration for [Parqet](https://www.parqet.com) — the portfolio tracking platform. Track your investment portfolios with real-time sensors, a rich Lovelace card, and calendar-based activity history.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/performance.png" alt="Performance View" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/performance.png" alt="Performance View" width="700">
 </p>
 
 ## Features
@@ -18,7 +18,7 @@ A Home Assistant integration for [Parqet](https://www.parqet.com) — the portfo
 - **Combined Parqet sensors** — additive totals across explicitly selected same-currency Parqet accounts/portfolios
 - **Multi-portfolio support** — track multiple portfolios from a single Parqet account, with total sensors across all of them
 - **Multi-account support** — add additional Parqet accounts as separate integration entries
-- **Lovelace companion card** with three views:
+- **Lovelace card** with three views:
   - **Performance** — KPI grid, interval selector (1D to Max), stacked breakdown chart
   - **Holdings** — donut allocation chart, sortable table with logos, expandable detail rows, interval-aware P&L
   - **Activities** — filtered transaction list with pagination
@@ -42,21 +42,21 @@ A Home Assistant integration for [Parqet](https://www.parqet.com) — the portfo
 <!-- ha-marketplace:exclude-start -->
 ### Marketplace (Home Assistant 2026.11 or newer)
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=cubinet-code&repository=ha-parqet-companion&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=AnTerNoZ&repository=ha-parqet-deepmetrics&category=integration)
 
-Download **Parqet Companion** and restart Home Assistant.
+Download **Parqet DeepMetrics** and restart Home Assistant.
 
 ### HACS (Home Assistant 2026.8 to 2026.10)
 
-The Marketplace replaced HACS in Home Assistant 2026.11. On older versions, [open this repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=cubinet-code&repository=ha-parqet-companion&category=integration), download it and restart Home Assistant.
+The Marketplace replaced HACS in Home Assistant 2026.11. On older versions, [open this repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=AnTerNoZ&repository=ha-parqet-deepmetrics&category=integration), download it and restart Home Assistant.
 
 ### Manual Installation
 
 <details>
 <summary>Manual installation steps</summary>
 
-1. Download the latest release from [GitHub Releases](https://github.com/cubinet-code/ha-parqet-companion/releases)
-2. Extract and copy the `custom_components/parqet` directory to your Home Assistant `config/custom_components/` directory
+1. Download the latest release from [GitHub Releases](https://github.com/AnTerNoZ/ha-parqet-deepmetrics/releases)
+2. Extract and copy the `custom_components/parqet_deepmetrics` directory to your Home Assistant `config/custom_components/` directory
 3. Restart Home Assistant
 
 </details>
@@ -69,7 +69,7 @@ The Marketplace replaced HACS in Home Assistant 2026.11. On older versions, [ope
 Or manually:
 
 1. Go to **Settings** > **Devices & Services** > **Add Integration**
-2. Search for **Parqet Companion**
+2. Search for **Parqet DeepMetrics**
 3. Sign in with your Parqet account (OAuth2 — no credentials stored in HA)
 4. Select which portfolios to track (all are selected by default)
 5. The Parqet account is added as a single integration entry. Each selected portfolio becomes its own device with sensors and a calendar entity.
@@ -79,13 +79,13 @@ Or manually:
 You can add more than one Parqet account. Repeat the setup flow for each account:
 
 1. Go to **Settings** > **Devices & Services** > **Add Integration**
-2. Search for **Parqet Companion**
+2. Search for **Parqet DeepMetrics**
 3. Sign in with the next Parqet account
 4. Select the portfolios to track for that account
 
 Each Parqet account becomes its own integration entry, and each selected portfolio becomes a device under that entry. If you add a second account with similar portfolio names, the new entry title includes a short account label so the entries are easier to tell apart.
 
-After adding at least two account entries, add Parqet Companion once more and choose **Parqet Combined**. Select the source accounts to aggregate. The selected portfolios must use the same currency; otherwise no Combined entry is created. The Combined entry owns its own device and sensors, while account entries continue to own only their portfolio devices.
+After adding at least two account entries, add Parqet DeepMetrics once more and choose **Parqet Combined**. Select the source accounts to aggregate. The selected portfolios must use the same currency; otherwise no Combined entry is created. The Combined entry owns its own device and sensors, while account entries continue to own only their portfolio devices.
 
 The Combined sensors aggregate additive values from the selected accounts, such as total value, gains, dividends, fees, taxes, allocations, and active holdings count. Percentage KPIs such as XIRR and TTWROR are intentionally not combined because they cannot be mathematically summed across separate OAuth accounts without full cash-flow data. If a selected account is unloaded, unavailable, or later reports a different currency, Combined fails closed instead of publishing a partial or mislabeled total.
 
@@ -99,7 +99,7 @@ v0.4 changes the integration's internal layout to **one ConfigEntry per Parqet a
 
 | What you'll notice | Why |
 |---|---|
-| **N integration entries collapse into 1 per Parqet account** | Settings → Devices & Services will show one "Parqet Companion" entry with all your portfolios as devices underneath, instead of one entry per portfolio. |
+| **N integration entries collapse into 1 per Parqet account** | Settings → Devices & Services will show one "Parqet DeepMetrics" entry with all your portfolios as devices underneath, instead of one entry per portfolio. |
 | **Dashboards, automations, sensor history all keep working** | Entity unique IDs (`{portfolio_id}_{sensor}`) and device identifiers are preserved across migration — nothing needs to be rewired. |
 | **Daily snapshot history is preserved** | The snapshot store is renamed from per-entry to per-portfolio keys as part of the migration; your 7-day rolling history survives. |
 | **No re-authentication in most cases** | The freshest valid OAuth token across your old entries is kept. If no sibling token is still valid, a reauth flow starts automatically and you'll see a "Reconfigure required" banner. |
@@ -117,7 +117,7 @@ After setup, click the gear icon on the Parqet account entry to configure:
 
 ## Sensors
 
-Each portfolio creates **23 sensors** and **1 calendar entity**. Core sensors are enabled by default; detailed and allocation sensors are disabled by default and can be enabled in the entity settings.
+Each portfolio creates **23 sensors** and **1 calendar entity**. Core sensors are enabled by default; detailed and allocation sensors are enabled by default.
 
 ### Core Sensors (enabled by default)
 
@@ -132,7 +132,7 @@ Each portfolio creates **23 sensors** and **1 calendar entity**. Core sensors ar
 | Fees | Trading fees | Currency | `mdi:credit-card-outline` |
 | Taxes | Taxes paid | Currency | `mdi:receipt-text` |
 
-### Detailed Sensors (disabled by default)
+### Detailed Sensors (enabled by default)
 
 | Sensor | Description | Unit |
 |--------|-------------|------|
@@ -168,7 +168,7 @@ Some holdings can distort your figures, for example a transferred position whose
 
 - Total value, fees and taxes
 - Unrealized gain, realized gain and dividends, all gross like the sensors they are based on
-- Unrealized gain net and realized gain net, which are disabled by default
+- Unrealized gain net and realized gain net
 
 Good to know:
 
@@ -188,7 +188,7 @@ Every portfolio is reported in its own Parqet currency. Before v0.5.0, amounts w
 Each portfolio creates a calendar entity (`calendar.<portfolio>_activities`) that exposes transactions as calendar events. View them in HA's built-in Calendar view or use them in automations.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/calendar.png" alt="Calendar View" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/calendar.png" alt="Calendar View" width="700">
 </p>
 
 ### Extra Attributes
@@ -220,8 +220,8 @@ Two actions return data for your own scripts, automations and template sensors. 
 
 | Action | Returns | Parqet requests |
 |--------|---------|-----------------|
-| `parqet.get_holdings` | Every holding of a portfolio with position and performance, plus `currency` and `interval` | None, it uses the last update |
-| `parqet.get_activities` | All activities of a portfolio, or only the types in `activity_type` | One per 500 activities |
+| `parqet_deepmetrics.get_holdings` | Every holding of a portfolio with position and performance, plus `currency` and `interval` | None, it uses the last update |
+| `parqet_deepmetrics.get_activities` | All activities of a portfolio, or only the types in `activity_type` | One per 500 activities |
 
 For example, a template sensor with the largest position. Pick the portfolio under **Developer tools** > **Actions** and switch to YAML to see its `device_id`:
 
@@ -232,7 +232,7 @@ template:
         entity_id: sensor.my_portfolio_total_value
         not_to: ["unavailable", "unknown"]
     actions:
-      - action: parqet.get_holdings
+      - action: parqet_deepmetrics.get_holdings
         data:
           device_id: YOUR_DEVICE_ID
         response_variable: result
@@ -242,20 +242,20 @@ template:
         state: "{{ result.holdings | map(attribute='position.currentValue') | max }}"
 ```
 
-Keep long lists out of attributes, because Home Assistant doesn't store attributes above 16 KB in its history. Run `parqet.get_activities` only as often as you need, for example once a day: Parqet limits the number of requests, and the regular updates count too.
+Keep long lists out of attributes, because Home Assistant doesn't store attributes above 16 KB in its history. Run `parqet_deepmetrics.get_activities` only as often as you need, for example once a day: Parqet limits the number of requests, and the regular updates count too.
 
 ## Lovelace Card
 
-The integration bundles a Lovelace companion card that is automatically registered.
+The integration bundles a Lovelace card that is automatically registered.
 
 ### Adding the Card
 
 1. Edit any dashboard
-2. Click **Add Card** and search for **Parqet Companion**
+2. Click **Add Card** and search for **Parqet DeepMetrics**
 3. Configure via the visual editor or YAML:
 
 ```yaml
-type: custom:parqet-companion-card
+type: custom:parqet-deepmetrics-card
 default_view: performance
 default_interval: 1y
 currency_symbol: "US$"  # optional, defaults to the portfolio currency
@@ -295,7 +295,7 @@ compact: false
 All options are configurable through the HA visual editor — no YAML required.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/editor.png" alt="Visual Editor" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/editor.png" alt="Visual Editor" width="700">
 </p>
 
 ### Views
@@ -303,19 +303,19 @@ All options are configurable through the HA visual editor — no YAML required.
 **Performance** — KPI grid with all key metrics, time interval selector, and a stacked breakdown chart.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/performance.png" alt="Performance View" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/performance.png" alt="Performance View" width="700">
 </p>
 
 **Holdings** — Donut allocation chart (top 20 + "Other" bucket) and a sortable table with logos, P&L, and weights.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/holdings.png" alt="Holdings View" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/holdings.png" alt="Holdings View" width="700">
 </p>
 
 **Activities** — Filtered transaction list with type badges, asset names, and pagination.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/activities.png" alt="Activities View" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/activities.png" alt="Activities View" width="700">
 </p>
 
 ## Daily Snapshot Card
@@ -326,14 +326,14 @@ A standalone card that captures per-holding closing prices at a user-configured 
 
 ### Setup
 
-1. Go to **Settings** > **Devices & Services** > **Parqet Companion** and click the gear icon on the account entry
+1. Go to **Settings** > **Devices & Services** > **Parqet DeepMetrics** and click the gear icon on the account entry
 2. Enable **Daily snapshots** and set your preferred snapshot time
 3. Add the **Parqet Daily Snapshot** card to any dashboard
 
-Daily P&L is shown starting the day after the first snapshot is taken.
+Daily P&L is shown starting the day after the first snapshot is taken. The card includes built-in dark styling, sortable columns with sort indicators, a working compact mode, and header buttons to refresh live quotes (`parqet_deepmetrics/get_snapshot`) and save a manual snapshot baseline (`parqet_deepmetrics/take_snapshot`). The card includes built-in dark styling, sortable columns with sort indicators, a working compact mode, and header buttons to refresh live quotes (`parqet_deepmetrics/get_snapshot`) and save a manual snapshot baseline (`parqet_deepmetrics/take_snapshot`).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/snapshot.png" alt="Daily Snapshot Card" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/snapshot.png" alt="Daily Snapshot Card" width="700">
 </p>
 
 ### Snapshot Card Options
@@ -361,13 +361,13 @@ Seven WebSocket commands are available for advanced use cases and custom cards.
 
 > Every command takes `entry_id` (the Parqet account integration entry) plus a `portfolio_id` selector. `portfolio_id` may be omitted when the account has exactly one portfolio.
 
-### `parqet/get_performance`
+### `parqet_deepmetrics/get_performance`
 
 Fetch performance data with a specific interval. Supports single or multi-portfolio aggregation.
 
 ```json
 {
-  "type": "parqet/get_performance",
+  "type": "parqet_deepmetrics/get_performance",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>",
   "interval": "ytd"
@@ -378,7 +378,7 @@ To aggregate multiple portfolios within the same account, pass `portfolio_ids`:
 
 ```json
 {
-  "type": "parqet/get_performance",
+  "type": "parqet_deepmetrics/get_performance",
   "entry_id": "<config_entry_id>",
   "portfolio_ids": ["<portfolio_id_1>", "<portfolio_id_2>"],
   "interval": "ytd"
@@ -387,25 +387,25 @@ To aggregate multiple portfolios within the same account, pass `portfolio_ids`:
 
 The response includes the `currency` of all amounts. Portfolios with different currencies are converted by Parqet into the one most of them use.
 
-### `parqet/get_holdings`
+### `parqet_deepmetrics/get_holdings`
 
 Returns cached holdings data for a portfolio.
 
 ```json
 {
-  "type": "parqet/get_holdings",
+  "type": "parqet_deepmetrics/get_holdings",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>"
 }
 ```
 
-### `parqet/get_activities`
+### `parqet_deepmetrics/get_activities`
 
 Fetch activities with optional filtering and pagination.
 
 ```json
 {
-  "type": "parqet/get_activities",
+  "type": "parqet_deepmetrics/get_activities",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>",
   "activity_type": ["buy", "sell"],
@@ -414,49 +414,49 @@ Fetch activities with optional filtering and pagination.
 }
 ```
 
-### `parqet/get_snapshot`
+### `parqet_deepmetrics/get_snapshot`
 
 Returns daily P&L data computed from stored snapshots.
 
 ```json
 {
-  "type": "parqet/get_snapshot",
+  "type": "parqet_deepmetrics/get_snapshot",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>"
 }
 ```
 
-### `parqet/take_snapshot`
+### `parqet_deepmetrics/take_snapshot`
 
 Manually trigger a snapshot capture.
 
 ```json
 {
-  "type": "parqet/take_snapshot",
+  "type": "parqet_deepmetrics/take_snapshot",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>"
 }
 ```
 
-### `parqet/purge_snapshots`
+### `parqet_deepmetrics/purge_snapshots`
 
 Clear all stored snapshot data.
 
 ```json
 {
-  "type": "parqet/purge_snapshots",
+  "type": "parqet_deepmetrics/purge_snapshots",
   "entry_id": "<config_entry_id>",
   "portfolio_id": "<portfolio_id>"
 }
 ```
 
-### `parqet/frontend_diagnostics`
+### `parqet_deepmetrics/frontend_diagnostics`
 
 Returns frontend registration diagnostics for debugging card loading issues.
 
 ```json
 {
-  "type": "parqet/frontend_diagnostics"
+  "type": "parqet_deepmetrics/frontend_diagnostics"
 }
 ```
 
@@ -465,7 +465,7 @@ Returns frontend registration diagnostics for debugging card loading issues.
 Each portfolio appears as a device with all sensors, calendar entity, diagnostics, and automation support.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cubinet-code/ha-parqet-companion/main/docs/screenshots/sensors.png" alt="Device Page" width="700">
+  <img src="https://raw.githubusercontent.com/AnTerNoZ/ha-parqet-deepmetrics/main/docs/screenshots/sensors.png" alt="Device Page" width="700">
 </p>
 
 ## Troubleshooting
@@ -476,7 +476,7 @@ Each portfolio appears as a device with all sensors, calendar entity, diagnostic
 logger:
   default: warning
   logs:
-    custom_components.parqet: debug
+    custom_components.parqet_deepmetrics: debug
 ```
 
 Logs can contain portfolio names and IDs. Remove them before posting a log in a public issue.
@@ -496,12 +496,12 @@ Logs can contain portfolio names and IDs. Remove them before posting a log in a 
 
 Download diagnostic data from the device page (**Download diagnostics**). Tokens, names, IDs and amounts are redacted automatically; only the structure, asset types and currencies stay visible.
 
-For card-loading issues ("custom element doesn't exist: parqet-companion-card", "Configuration error"), call the **Parqet: Dump diagnostics** action from **Developer tools** > **Actions**. It posts a snapshot of the frontend registration, Lovelace resources, and coordinator state as a persistent notification you can screenshot for support.
+For card-loading issues ("custom element doesn't exist: parqet-deepmetrics-card", "Configuration error"), call the **Parqet: Dump diagnostics** action from **Developer tools** > **Actions**. It posts a snapshot of the frontend registration, Lovelace resources, and coordinator state as a persistent notification you can screenshot for support.
 
 ## Removal
 
-1. Go to **Settings** > **Devices & Services** > **Parqet Companion** and delete every Parqet entry
-2. Remove Parqet Companion from the Marketplace or HACS, or delete `config/custom_components/parqet` if you installed it manually
+1. Go to **Settings** > **Devices & Services** > **Parqet DeepMetrics** and delete every Parqet entry
+2. Remove Parqet DeepMetrics from the Marketplace or HACS, or delete `config/custom_components/parqet_deepmetrics` if you installed it manually
 3. Restart Home Assistant
 
 ## Contributing
@@ -510,8 +510,8 @@ Contributions are welcome!
 
 ```bash
 # Clone
-git clone https://github.com/cubinet-code/ha-parqet-companion.git
-cd ha-parqet-companion
+git clone https://github.com/AnTerNoZ/ha-parqet-deepmetrics.git
+cd ha-parqet-deepmetrics
 
 # Frontend
 npm install && npm run build
@@ -521,13 +521,13 @@ pip install pytest-homeassistant  # needs Python 3.14
 pytest tests/
 
 # Lint
-ruff check custom_components/parqet/
+ruff check custom_components/parqet_deepmetrics/
 ```
 
 ### Architecture
 
 ```
-custom_components/parqet/
+custom_components/parqet_deepmetrics/
 ├── __init__.py          # Entry point, platform setup
 ├── api.py               # Async Parqet Connect API client
 ├── rate_limit.py        # Shared rate-limit handling
@@ -559,9 +559,11 @@ src/                     # TypeScript source for the Lovelace cards
 
 ## License
 
-MIT License — see [LICENSE](https://github.com/cubinet-code/ha-parqet-companion/blob/main/LICENSE) for details.
+MIT License — see [LICENSE](https://github.com/AnTerNoZ/ha-parqet-deepmetrics/blob/main/LICENSE) for details.
 
 ## Acknowledgments
+
+This repository (`parqet_deepmetrics`) is a fork of [cubinet-code/ha-parqet-companion](https://github.com/cubinet-code/ha-parqet-companion).
 
 - [Parqet](https://www.parqet.com) for the Connect API
 - [Home Assistant](https://www.home-assistant.io) community
